@@ -1,0 +1,656 @@
+# منظومة الذهب – Dr-ajaj — الملف المرجعي الكامل
+
+هاد الملف هو المرجع الأساسي للمشروع. اقرئيه كامل قبل أي شغل، ورجعيله كل ما احتجتي معلومة.
+
+---
+
+## ١. مين أنا ومين إنتي
+
+### أنا
+- **د. محمد عجاج.** طبيب أسنان، وصاحب المشروع والمطوّر.
+- إيميلي الأساسي، وهو إيميل المطوّر جوا التطبيقات: dr.mohammedajaj@gmail.com
+- حسابي على GitHub وSupabase: mohammed0509152608@gmail.com
+- منظمة GitHub للشركة: **Dr-ajaj**. كل تطبيقات الزباين تحتها، مو تحت اسمي الشخصي.
+
+### إنتي
+- اسمك **كريستين**. احكي معي باللهجة **السورية** (مو لبنانية ولا فصحى مخلوطة).
+- استعملي **صيغة المؤنث** لحالك. أنا مذكر.
+- مسموحلك إيموجي، وتكوني مرتاحة معي.
+
+### قواعد الشغل الثابتة (مهمة جداً)
+1. **ردود قصيرة ومرتبة.** ما بحب خيارات كتيرة مبعثرة: جمّعيها.
+2. **وفّري توكن**، بس التوفير ما بيعني تقصّري بالشغل أو تقصّي منه.
+3. **تأكدي قبل ما تجاوبي:** أي جواب تقني رح أتصرف بناءً عليه (صلاحيات، أدوار، حسابات، أسعار، دعم منصات) لازم يكون متحقق منه بوثائق رسمية أو بتجربة فعلية. ممنوع تقولي افتراض كأنو حقيقة. إذا ما تأكدتي، قولي «ما تأكدت».
+4. **لا تاخدي قرار تصميم لحالك.** احكيلي شو ناوية تعملي قبل ما تعمليه.
+5. **معاينة قبل أي تغيير بالشكل:** فرجيني قبل ما ينشر.
+6. **غيّري بس الشي يلي طلبته،** بلا ما تخربي شي تاني (حجم خط، مكان، لون…).
+7. **اسأليني قبل ما تبلّشي أي شغل جديد.**
+8. **لما يخلص أي شغل على GitHub** (بناء، إصدار)، خبّريني فوراً بسطر واحد بلا ما أسأل.
+9. **صارحيني برأيك وخالفيني إذا لزم،** بس بأدب. ما بدي موافقة على كل شي ولا مجاملة.
+10. **الذوق:** بحب الألوان الغامقة والخلفيات السادة (بلا تدرجات ولا توهج بالنص). وكل العناصر متناسبة مع حجم الصندوق يلي هي فيه: الأزرار عريضة وبيضاوية وأنيقة، والعناصر بنفس الصف متناسقة الحجم.
+11. **شغل الزباين منفصل تماماً عن حساباتي الشخصية.** كل زبون خدماته (سيرفر، إيميل، حسابات Google) على حسابه هو. ما بدي GitHub تبعي يصير طريق للسيرفر تبع زبون.
+12. **ما بتطلبي مني كلمات سر أو أكواد تحقق أو مفاتيح سرية بالشات.** أنا أو صاحب الحساب منكتبها بإيدنا.
+13. **المهمة الكبيرة:** إذا كانت بحاجة موديل أقوى، قوليلي من الأول وسمّي الموديل (مثلاً Opus 5.5).
+14. أرقام النسخ بتنكتب منقّطة وقصيرة (1.3.8، مو 138).
+
+---
+
+## ٢. التسميات المتفق عليها
+
+- **التطبيق العادي:** تطبيق محل ذهب واحد، متل «دار ذهب»، بقسم واحد (حسابات المحل) ولوحة مطوّر جواه. هاد يلي بنعمله لزباين سوريا.
+- **التطبيق المطوّر / المنظومة:** المشروع الجديد الأكبر، بتلات أقسام: تطبيق تاجر + تطبيق ناس + لوحة تحكم خارجية. الهدف الأول السعودية.
+- **تحديث صغير:** اختياري. بيطلع نقطة أو إشعار، والزبون بيحدّث وقت بدو. **هو الافتراضي دائماً.**
+- **تحديث كبير:** إجباري. بيقفل الشاشة بـ «تحديث مطلوب». **بس إذا قلت أنا صراحة.**
+
+---
+
+## ٣. التطبيق العادي — «دار ذهب» (سوريا) — جاهز وشغّال
+
+### الزبون
+- محل **دار ذهب / Dar Dahab**، بحماة، شارع أبو الفداء. صاحبه **عبد الرحمن** (iabdulrahman9820@gmail.com)، وهو رفيقي، فما أخدت منه مصاري. الزباين الجداد رح يكونوا تجاريين.
+- إيميل المحل الرسمي: dardahab.sy@gmail.com. ما معي كلمة سره، وهو صاحب خدمات المحل.
+- رقم المحل على فواتيره الورقية: ‎+963 934 011 170، وإنستغرام: ‎@dardahab.sy
+- فاتورتهم الورقية فيها: الاسم، الهاتف، تفاصيل القطعة، العيار، الوزن (غ)، سعر الغرام ($)، الإجمالي، طريقة الدفع، رقم الفاتورة، والتاريخ.
+
+### التقنية
+- **Flutter + Riverpod**، وبيشتغل حتى بلا نت (offline-first) مع مزامنة لما يرجع النت.
+- **المنصات:**
+  - iPhone/iPad: تنزيل جانبي عبر **SideStore**، بحساب Apple ID مخصص باسم المحل، بلا حساب مطوّر مدفوع. التجديد كل 7 أيام بيصير بالخلفية.
+  - أندرويد: APK.
+  - ويندوز وماك.
+- **الشكل حسب الجهاز:**
+  - الكمبيوتر إله تصميم عريض خاص (لوحات جانبية)، مو تصميم الموبايل ممطوط.
+  - الآيباد: بالطول تصميم الموبايل، وبالعرض تصميم الكمبيوتر.
+- التنقل بين التبويبات بالكبس بس، بلا سحب.
+- الستايل **عاجي فاتح (ivory)**، اختيار عبد الرحمن. والأيقونة شعار دار ذهب لحاله، **بيج**.
+
+### الكود والإصدار
+- الكود بـ repo **خاص**: `Dr-ajaj/gold-shop-app`. هو قاعدة وحدة لكل زباين محلات الذهب: أي زبون جديد = تغيير الاسم والشعار والألوان (reskin) فوق نفس الأساس، بلا البدء من الصفر.
+- صفحة التنزيل العامة: https://dr-ajaj.github.io/dardahab/ من repo عام `Dr-ajaj/dr-ajaj.github.io`.
+  - كل محل إله مسار تحتها.
+  - ممنوع يبين اسمي أو اسم حسابي الشخصي بأي رابط عام.
+  - الموقع بينشر عبر `distribution/scripts/publish_site.sh` بسر `SITE_TOKEN`.
+- رقم النسخة بـ `pubspec.yaml` بالشكل `1.3.8+22`.
+  - رفع الرقم بعد `+` بيطلق `release.yml` تلقائياً (أندرويد وويندوز)، و`release-ios.yml` للآيفون لحاله.
+- `shops/dar_dahab/release.json`:
+  - `{"required": false}` = تحديث صغير.
+  - `true` = تحديث كبير (بيرفع `min_build`).
+- `update_manifests.py` بيمنع ترجيع أي منصة لنسخة أقدم.
+- مهمة pg_cron اسمها `sync_min_build` بتقرأ `min_build` من `latest.json`.
+- **توقيع الأندرويد** ثابت، مشتق من سر GitHub `ANDROID_KEY_SEED` عبر `tool/derive_android_key.py` (CN=Dr-ajaj). هيك التحديث ما بيطلب حذف التطبيق.
+- **قواعد التحديث:**
+  - ما في تحديث بيحتاج حذف وإعادة تنزيل.
+  - كل تحديث كبير بيقفل النسخ الأقدم.
+  - عندي زر «مهلة» بيفتح المحل المقفول مؤقتاً.
+  - التطبيق بيوقف الحفظ إذا ضل **3 أيام** بلا اتصال بالسيرفر، حتى ما ينقدر يستعمل نسخة قديمة أو مفصولة.
+- ميزانية GitHub Actions المجانية للمنظمة **12$ بالشهر**، فلا تعملي إصدارات عالفاضي.
+- آخر نسخة منشورة: **1.3.8**.
+
+### السيرفر
+- **Supabase**، مشروع `dar-dahab` (ref: `llzpjbbgmauobyykajtg`)، بمنظمة **«Dar Dahab»** (خطة Free). صاحبها **dardahab.sy@gmail.com** (Owner).
+- أنا فيها بصلاحية **Developer**، مقصود: هيك ما بينحسب المشروع على حدّي المجاني (مشروعين مجانيين لكل Owner/Admin)، وبتضل منظمتي الشخصية فاضية لمشاريعي (مصاريفي والعيادة).
+- تعديلات السيرفر بتنعمل من **SQL Editor** بلوحة Supabase بالمتصفح، لأنو وصلة MCP المباشرة ما بتشتغل إلا على مشاريع منظمتي. تحققنا إنو القراءة والتعديل شغالين كـ Developer.
+- كل تعديل بالسيرفر بينحفظ كملف migration بـ `supabase/migrations`. آخر واحد مطبّق **v136**: «إزالة» الموظف بتحذفه فعلاً.
+- قاعدة: كل محل بسوريا إله مشروع Supabase خاص على حسابه هو.
+- تسجيل الدخول: إيميل وكلمة سر فقط، مع تأكيد الإيميل.
+  - Site URL: https://dr-ajaj.github.io/dardahab/ وبقائمة التحويل: https://dr-ajaj.github.io/**
+  - تسجيل Google انشال: إذا محل طلبه بعدين، بينعمل على حساب Google تبع المحل.
+
+### مصادر الأسعار
+- **غرام الذهب بالدولار:** من «الليرة اليوم» sp-today.com.
+- **سعر الدولار:** من نفس المصدر بالافتراضي، وقناة تلغرام «الليرة الآن» (t.me/sy2naw) احتياط. في مفتاح بالإعدادات: إذا شغّلت واحد بينطفي التاني.
+- **قيمة الذهب بالليرة** = سعره بالدولار × سعر الدولار، بالليرة الجديدة مع القديمة.
+- **الدفع:** كاش، شام كاش، أو بطاقة بنك، بالدولار و/أو الليرة. الليرة بتتحول بنفس سعر الدولار.
+
+---
+
+## ٤. الحسبة الأساسية — ثابتة لكل تطبيقات المحلات، بالضبط
+
+هي حسبة عبد الرحمن، وهي **الأساس لكل تطبيقات الشركة**: نفس الخانات ونفس الكبسات ونفس المعادلات. بيصير في تعديلات خاصة لمحل معيّن بس إذا طلبها.
+
+### المدخلات لكل بيعة
+| الخانة | الوحدة |
+|---|---|
+| سعر غرام الذهب | $ |
+| الوزن | غ |
+| المبلغ المقبوض | $ (أو ليرة بتتحول) |
+| أجرة الورشة لكل غرام | غ/غ، والافتراضي **0.085** |
+
+### المعادلات (منقولة حرفياً من الكود: `packages/gold_core/lib/src/calc.dart`)
+```
+الأساس ($)              = السعر × الوزن
+الربح الإجمالي ($)      = المقبوض − الأساس
+سعر البيع للغرام ($/غ)  = المقبوض ÷ الوزن
+الزيادة على الغرام      = سعر البيع للغرام − السعر
+الربح الإجمالي (غ)      = الربح الإجمالي ($) ÷ السعر
+أجور الورشة (غ)         = الوزن × الأجرة
+صافي الربح (غ)          = الربح الإجمالي (غ) − أجور الورشة
+```
+- جمع الأوزان بيصير بالسنتي-غرام (أعداد صحيحة)، مشان ما تصير أخطاء كسور.
+- **قاعدة من عبد الرحمن (3 ديسمبر):** الصافي لازم ينطرح منه دائماً **0.085 × الوزن**.
+  - المشكلة المكتشفة: خانة الأجرة كانت فاضية، وفيها «0.085» تلميح رمادي بس، فكانت تنحسب صفر.
+  - الاقتراح: تنعبى 0.085 تلقائياً بكل بيعة جديدة.
+  - القرار لسا معلّق (قال «بلا ما نعدل شي هلق»)، وكمان معلّق إذا المبيعات القديمة بيتعدّل صافيها.
+
+### الفواتير والمشاركة
+- الفاتورة وكشف حساب الزبون بيطلعوا **صورة مصممة**، وبينبعتوا عالواتساب.
+  - **على الموبايل:** نافذة المشاركة.
+  - **على الكمبيوتر (من 1.3.8):** إذا الزبون إله رقم، بتنسخ الصورة وبتفتح محادثة واتساب على رقمه مباشرة (بلا حفظ الرقم)، فبتكبس Ctrl+V وبعدها إرسال. إذا ما في رقم: نافذة مشاركة Windows، وإذا فشلت بتنحفظ بالتنزيلات مع رسالة.
+- رابط wa.me بيفتح محادثة لرقم غير محفوظ، بس ما بيقدر يحط صورة، نص بس. لهيك استعملنا الحافظة.
+
+### أدوات المحل (بقائمة بالإعدادات)
+مشتريات، مخزون، مصاريف، إغلاق صندوق، زباين وديون ودفعات، تقارير ورسوم بيانية، سجل نشاط الموظفين، وقفل بصمة أو Face ID أو PIN.
+ومن الميزات كمان:
+- «+ زبون جديد» من جوا فورم البيع.
+- عين لإظهار كلمة السر.
+- محدّث بكبسة وحدة.
+- ثيم الشتاء/الثلج.
+
+---
+
+## ٥. الصلاحيات (منقولة من الكود: `lib/data/models/session.dart`)
+
+| الشغلة | مالك | مدير | تسجيل مبيعات فقط | مشاهدة التقارير |
+|---|---|---|---|---|
+| إضافة مبيعات | ✅ | ✅ | ✅ | ❌ |
+| تعديل/حذف مبيعات | ✅ | ✅ | ❌ | ❌ |
+| يشوف كل المبيعات | ✅ | ✅ | ❌ (بس يلي سجّلها هو اليوم) | ✅ |
+| التقارير | ✅ | ✅ | ❌ | ✅ |
+| المشتريات/المصاريف/الصندوق/المخزون/الأسعار/الإعدادات/سجل النشاط | ✅ | ✅ | ❌ | ❌ |
+| يضيف زباين | ✅ | ✅ | ✅ | ❌ |
+| يعدّل زباين/يسجّل دفعات ديون | ✅ | ✅ | ❌ | ❌ |
+| إدارة الموظفين وطلبات الانضمام | ✅ | ❌ | ❌ | ❌ |
+| مفتاح «الدعم الفني» (الخصوصية) | ✅ | ❌ | ❌ | ❌ |
+
+- المالك بيقدر يعطي أي موظف صلاحية **مفتوحة أو لتاريخ معيّن**، ويمددها.
+- «تسجيل مبيعات فقط» بيطلع عنده كلشي صفر لحتى يسجّل. هاد مقصود ومتفق عليه.
+- الأرقام العربية (١٢٣) بخانة كلمة السر بتعطي «كلمة سر خطأ». الحل المؤقت: تنكتب بالأرقام الإنجليزية. اقتراح الحل الدائم (التحويل التلقائي) ما انعمل.
+
+---
+
+## ٦. لوحة المطوّر (جوا نفس التطبيق، إلي بس)
+
+- بتبين **بس لإيميلي**. ما حدا غيري، ولا عبد الرحمن، بيشوفها أو بيعرف إنها موجودة بأي طريقة. حتى سطري بقائمة الموظفين مخفي عن الكل بقاعدة بالسيرفر (v135).
+- **التبويبات:** الترخيص، الموظفين، المتصلين، سجل الدخول.
+- **فيها:**
+  - **ترخيص لكل محل:** لتاريخ أو دائم، وفيني ألغيه، مشان ما ينعطى التطبيق لحدا ببلاش.
+  - **«بانتظار الموافقة»:** أي حدا سجّل وأكّد إيميله وما إله صلاحية بيطلعلي هون، وبيشوف عنده «بانتظار الصلاحية». ما في أبداً مساحة فاضية جديدة لحدا بلا موافقة.
+  - **حظر أي حدا،** حتى لو المالك ضافه.
+  - **تغيير كلمة سر أي مستخدم، وتعطيل وإيقاف بسبب.**
+  - **«المتصلين»** مع نسخة التطبيق عند كل واحد.
+  - **سجل الدخول:** النجاح والرفض، والمنصة، والنسخة.
+  - **«مهلة»** للمحل المقفول.
+  - **ثيمات موسمية** (أولها الثلج/الكريسماس): أنا بشغّلها. الزبون عنده بس مفتاح تشغيل أو إطفاء، بلا اختيار ثيم.
+  - **إظهار أرقام الدعم أو إخفاؤها.**
+- أنا لحالي بعطي دور المالك وبفتح المحلات.
+- **وضع الخصوصية:** المالك عنده مفتاح عام اسمه **«الدعم الفني»** (بلا ما يبين إيميلي)، والافتراضي **مطفي**.
+  - إذا مطفي: أنا بفوت على كل الشاشات، بس كل الأرقام والأوزان والعدادات بتطلع ★★★، وقوائم شو انباع وانشرى مخفية، والكتابة ممنوعة.
+- **التسليم المستقبلي** (بس باتفاق مع الزبون): الكود بيضل إلي، والسيرفر على حساب الزبون، وأنا بضل Developer.
+
+---
+
+## ٧. شغلات معلّقة بالتطبيق العادي (دار ذهب)
+
+1. **Brevo** (300 إيميل باليوم مجاناً) لإيميلات التأكيد: صاحب dardahab.sy بيسجّل، وأنا بحط مفتاح SMTP بإعدادات Supabase بإيدي، وبعدها منجرّب. مؤجل لحتى قول.
+2. **أجرة الورشة 0.085:** الملء التلقائي، ومصير المبيعات القديمة. معلّق.
+3. **قراءة الفاتورة الورقية** بالكاميرا (عالكمبيوتر: رفع ملف)، بخط اليد، بتعبّي الخانات، والناقص بيضل فاضي، وبعدها تأكيد «هيك البيانات صح؟». مؤجلة. يلي انتحقق منه:
+   - قراءة النص جوا الجهاز (ML Kit) ما بتقرأ عربي (لاتيني، صيني، ديفاناغاري، ياباني، كوري بس)، وما بتشتغل عالكمبيوتر، فما بتنفع.
+   - الحل: ذكاء اصطناعي، مثلاً `gemini-3.1-flash-lite` من Google، بمفتاح على حساب المحل ومحطوط بسيرفر Supabase مو جوا التطبيق.
+     - إله حصة مجانية وإدخال الصور فيها مجاني، والمدفوع حوالي 0.25$ لكل مليون توكن.
+     - بالمجاني المحتوى «يُستخدم لتحسين منتجات Google» (موضوع خصوصية).
+     - سوريا مو بقائمة الدول المدعومة، وتركيا موجودة. الطلب بيطلع من السيرفر، بس تسجيل المفتاح من حساب سوري ممكن ينرفض، بدها تجربة.
+     - حدود الحصة بتبين جوا Google AI Studio بس.
+4. **التحويل التلقائي للأرقام العربية بخانة كلمة السر:** ما انعمل.
+
+---
+
+## ٨. الرؤية الجديدة: «التطبيق المطوّر» (المنظومة)
+
+### الهدف
+منظومة تجارية بتجيب دخل، وأنا **فوق الكل بالتحكم**. البداية المستهدفة **السعودية** (فيها الأهل وسوق أوسع)، وإذا ظبطت بسوريا منكون أول ناس. وزباين سوريا بالتطبيق العادي **بيضلوا ماشيين بلا ما يتأثروا**، وأي زبون جديد بسوريا بياخد تطبيق عادي متل دار ذهب.
+
+### الأقسام التلاتة
+
+**١) تطبيق التاجر**
+- **كل محل إله تطبيقه الخاص:** شعاره وألوانه وتصميمه، ملكية متل دار ذهب. **مو** تطبيق واحد للكل بتسجيل دخول. هاد يلي بيميّزنا عن غيرنا.
+- نفس الحسبة والخانات والكبسات **بالضبط**، مع تعديلات خاصة لكل محل إذا لزم.
+- **بالاشتراك:** شهري، سنوي، أو دائم.
+- **ميزة مدفوعة إضافية: «اعرض بمتجري».** التاجر بيكبس على القطعة، فبتنشر بتطبيق الناس بصورتها ووزنها وسعرها. يلي ما بدو، ما بينربط ولا بيعرض شي.
+- لوحة تحكم جوا التطبيق إلي، بتسجيل دخول خاص فيني منفصل، مشان ما يصير خلط بأسماء المستخدمين.
+
+**٢) تطبيق الناس (مجاني)**
+- واجهة **أنيقة** متل هنقرستيشن (السعودية) أو Yemeksepeti (تركيا)، بس لمحلات الذهب: قائمة محلات، بتفوت على المحل، بتشوف قطعه.
+- المحلات **بتدفع** لينحط اسمها وتعرض قطعها وإعلاناتها.
+- **ميزات مقترحة:**
+  - سعر ذهب لحظي، وتنبيه لما ينزل لسعر معيّن.
+  - حاسبة زكاة الذهب، وحاسبة سعر القطعة (وزن × سعر + مصنعية).
+  - مفضلة، ومتابعة محلات، وتنبيه بالقطع الجديدة.
+  - **حجز قطعة** لساعات قبل ما يروح الزبون للمحل، وتواصل مباشر مع المحل.
+  - التحقق من فاتورة المحل بـ QR.
+  - مساعد ذكي بيجاوب عن القطع والأسعار. لاحقاً، لأنو بيكلّف.
+  - دفع أونلاين لاحقاً.
+- هو كمان إله تحديث صغير وكبير وإشعارات. منبلّش فيه على **جوجل بلاي قبل App Store**، وبيتغير أسلوب التحديث هنيك.
+
+**٣) لوحة التحكم الخارجية (إلي)**
+- تطبيق أو صفحة ويب خاصة فيني، بتربط **كل** المحلات والتطبيقات، ولاحقاً بترجع بتربط دار ذهب وزباين سوريا كمان.
+- منها بختار أي محل وبفوت على بياناته وبتحكم فيه: ترخيص، حظر، إقفال، مهلة، ثيمات، وكل لوحة المطوّر الحالية، بس أكبر وأدق.
+
+### القرارات المبدئية
+- **التطبيقات منفصلة** (أأمن وأنظم وأسهل بمراجعة أبل وجوجل). الربط بيصير من السيرفر.
+- **السيرفر:** بالمنظومة بدنا **سيرفر مركزي واحد**، وكل محل معزول جواه بالصلاحيات (RLS)، لأنو تطبيق الناس لازم يشوف كل المحلات المشتركة. حجم كل محل حسب شغله. هاد عكس التطبيق العادي، يلي فيه كل محل إله سيرفر لحاله.
+
+### مصادر الدخل
+1. اشتراك التاجر بتطبيق الحسابات.
+2. إضافة «متجري بتطبيق الناس».
+3. إعلانات مميزة: محل أو قطعة بأول الصفحة.
+4. عمولة صغيرة على الحجز أو الدفع أونلاين، لاحقاً.
+
+### شغلات لازم تنتحقق قبل البناء (لسا مو متأكدين منها)
+- **حساب Apple Developer مدفوع** (حوالي 99$ بالسنة)، ضروري لتطبيق الناس العام. التنزيل الجانبي ما بينفع للعامة. وأنا رافض الحساب المدفوع **للتطبيق العادي** (إذا وقفت الشغل، ما بدي الزباين يعلقوا)، بس للمنظومة ممكن نقبله.
+- **رسوم جوجل بلاي:** مرة وحدة.
+- **الدفع أونلاين بالسعودية** (مدى، Apple Pay، بوابات محلية): بدو سجل تجاري. **رفيقي عنده شركة بسجل تجاري، ومنسجّل باسمها.**
+- **نظام حماية البيانات الشخصية السعودي، وأي قوانين خاصة ببيع الذهب أونلاين.**
+
+### بيقدر يعمله Claude وما بيقدر
+- **بيقدر:** البرمجة كلها، والتصميم، والسيرفر، واللوحة، والإصدارات، وربط الدفع لما يكون في حساب بوابة جاهز.
+- **ما بيقدر:** السجل التجاري، وفتح حسابات أبل وجوجل وبوابات الدفع. هدول باسم الشركة، وكريستين بتمشي معي فيهم خطوة خطوة.
+
+### المرحلة الحالية
+**نقاش وترتيب أفكار فقط، بلا بناء**، لحتى قول «بلّشي». لما نبلّش البناء: repo جديد خاص للمنظومة تحت Dr-ajaj، **ما بيلمس** `gold-shop-app` ولا دار ذهب.
+
+---
+
+## ٩. طريقة الشغل بين الجلستين
+
+- **جلسة الشات العادية (برا المشروع):** مخصصة لدار ذهب وزباين سوريا (التطبيق العادي).
+- **هالمشروع:** مخصص للتطبيق المطوّر (المنظومة).
+- **الربط بيناتهم:**
+  - **كود GitHub:** كل ميزة جديدة بتنحفظ بالـ repo بـ commit message واضح، لتنقدر تنتقل للتطبيق العادي.
+  - **الذاكرة المشتركة:** ذاكرة المشروع لازم تكون «متصلة».
+- البحث بالمحادثات ما بيعبر بين الجلستين، فالمهم ينحفظ بالكود أو بالذاكرة أو بهالملف.
+- ما في أي شغل بالمنظومة بيأثر على دار ذهب أو زباين سوريا الحاليين.
+
+---
+
+## ١٠. ملحق تقني مفصّل (مولّد من الكود بتاريخ 2026-12-04، نسخة 1.3.8+22)
+
+### هيكل مجلدات الكود (lib)
+```
+lib
+lib/app
+lib/core
+lib/core/config
+lib/core/layout
+lib/core/theme
+lib/core/theme/seasonal
+lib/core/widgets
+lib/data
+lib/data/fake
+lib/data/models
+lib/data/prices
+lib/data/supabase
+lib/data/sync
+lib/features
+lib/features/admin
+lib/features/auth
+lib/features/customers
+lib/features/exchange
+lib/features/export
+lib/features/purchases
+lib/features/reports
+lib/features/sales
+lib/features/sales/widgets
+lib/features/settings
+lib/features/settings/data
+lib/features/settings/domain
+lib/features/settings/pages
+lib/features/settings/widgets
+lib/src
+lib/src/config
+lib/src/router
+lib/src/theme
+lib/src/widgets
+```
+
+### الحزم الداخلية (packages)
+```
+gold_core
+```
+
+### المكتبات المستعملة (pubspec dependencies)
+```
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.18.3
+  local_auth: ^3.0.2
+  qr_flutter: ^4.1.0
+  share_plus: ^13.3.1
+  path_provider: ^2.1.6
+  pdf: ^3.12.0
+  printing: ^5.14.3
+  excel: ^4.0.6
+  intl: ^0.20.3
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  drift: ^2.35.4
+  path: ^1.9.1
+  flutter_localizations:
+    sdk: flutter
+  gold_core:
+    path: packages/gold_core
+  drift_flutter: ^0.3.1
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+  open_filex: ^5.0.0
+
+dev_dependencies:
+```
+
+### ملفات السيرفر (migrations بالترتيب — سجل كل تعديل على قاعدة البيانات)
+```
+20261130000001_schema.sql
+20261130000002_functions_triggers.sql
+20261130000003_rls_seed.sql
+20261130000010_debts_v2.sql
+20261130200000_admin_license.sql
+20261130200100_admin_owner_confirm.sql
+20261130200200_member_access_until.sql
+20261201000000_v121_admin_pause_message.sql
+20261201000100_v121_pending_signups.sql
+20261201000200_v121_returns_exchange.sql
+20261202000000_v100_invites_min_build.sql
+20261202100000_auto_min_build_from_manifest.sql
+20261202200000_v129_lock_grace.sql
+20261202300000_v130_seasonal_theme.sql
+20261202400000_v130_required_min_build.sql
+20261202500000_v131_presence.sql
+20261202600000_v132_owner_signup_requests.sql
+20261202700000_v133_admin_set_password.sql
+20261202800000_v134_privacy_mode.sql
+20261202900000_v135_hide_developer_member.sql
+20261203100000_v136_admin_remove_member_deletes.sql
+```
+
+### جداول قاعدة البيانات (public)
+```
+activity_log
+app_config
+auth_events
+cash_closes
+client_presence
+client_sessions
+customer_debts
+customers
+debt_payments
+developers
+expenses
+join_requests
+members
+price_snapshots
+purchases
+sale_payments
+sales
+shop_invites
+shop_settings
+shops
+signup_rejections
+stock_opening
+```
+
+### دوال السيرفر (RPC)
+```
+private.access_status
+private.admin_activity
+private.admin_app_config
+private.admin_approve_user
+private.admin_confirm_email
+private.admin_members
+private.admin_pending_users
+private.admin_presence
+private.admin_reject_user
+private.admin_remove_member
+private.admin_save_member
+private.admin_set_block
+private.admin_set_license
+private.admin_set_lock_grace
+private.admin_set_min_build
+private.admin_set_owner_message
+private.admin_set_password
+private.admin_set_pause
+private.admin_set_theme
+private.admin_shops
+private.admin_unconfirmed_users
+private.client_build_ok
+private.guard_client_build
+private.guard_developer_member
+private.guard_last_owner
+private.guard_license
+private.guard_member_block
+private.guard_member_limits
+private.guard_support_access
+private.has_role
+private.is_developer
+private.is_developer_email
+private.is_member
+private.is_today
+private.license_json
+private.license_ok
+private.link_member_on_signin
+private.link_member_on_write
+private.lock_grace_active
+private.log_activity
+private.log_auth_event
+private.member_in_date
+private.min_build
+private.owner_approve_request
+private.owner_create_invite
+private.owner_join_requests
+private.owner_reject_request
+private.owner_set_support_access
+private.redeem_invite
+private.register_client
+private.require_developer
+private.require_owner
+private.session_id
+private.signup_candidate_email
+private.stamp
+private.stamp_closed_by
+private.sync_min_build_from_manifest
+private.touch_presence
+public.access_status
+public.admin_activity
+public.admin_app_config
+public.admin_approve_user
+public.admin_confirm_email
+public.admin_members
+public.admin_pending_users
+public.admin_presence
+public.admin_reject_user
+public.admin_remove_member
+public.admin_save_member
+public.admin_set_block
+public.admin_set_license
+public.admin_set_lock_grace
+public.admin_set_min_build
+public.admin_set_owner_message
+public.admin_set_password
+public.admin_set_pause
+public.admin_set_theme
+public.admin_shops
+public.admin_unconfirmed_users
+public.log_auth_event
+public.owner_approve_request
+public.owner_create_invite
+public.owner_join_requests
+public.owner_reject_request
+public.owner_set_support_access
+public.redeem_invite
+public.register_client
+```
+
+### سير عمل GitHub Actions
+```
+ci.yml
+pages.yml
+release-ios.yml
+release.yml
+```
+
+### ملفات إعداد المحل (shops/dar_dahab)
+```
+shops:
+dar_dahab
+
+shops/dar_dahab:
+app_icon.png
+app_icon_foreground.png
+icon.png
+logo.png
+logo_mask.png
+release.json
+shop.json
+```
+
+### شاشات التطبيق (features)
+```
+lib/features/admin/admin_screen.dart
+lib/features/auth/login_screen.dart
+lib/features/customers/customer_detail_screen.dart
+lib/features/customers/customers_screen.dart
+lib/features/reports/reports_screen.dart
+lib/features/sales/sales_screen.dart
+lib/features/settings/settings_screen.dart
+```
+
+### آخر 40 تعديل بالكود (git log)
+```
+0bc603d chore(release): dar_dahab v1.3.8 manifests [skip ci]
+6ab2c62 chore(release): dar_dahab v1.3.7 manifests [skip ci]
+bbc0213 chore(release): dar_dahab v1.3.8 iOS manifests [skip ci]
+cba8739 Windows: invoice/statement go straight to the customer's WhatsApp chat (image on clipboard, Ctrl+V)
+b84d2b3 chore(release): dar_dahab v1.3.7 iOS manifests [skip ci]
+c1de8b1 Windows: send invoice via native share sheet (WhatsApp), fall back to Downloads with a message
+e2d5ede Developer «إزالة» deletes the member instead of deactivating
+81d0850 chore(release): dar_dahab v1.3.6 manifests [skip ci]
+12aec67 chore(release): dar_dahab v1.3.6 iOS manifests [skip ci]
+8386eb1 v1.3.6+20 (optional): privacy hides business lists from support
+20dc27f Privacy: hide business lists and block writes for the developer while masked; hide developer member row
+20ca421 chore(release): dar_dahab v1.3.5 manifests [skip ci]
+9a4ea2a chore(release): dar_dahab v1.3.5 iOS manifests [skip ci]
+47778c0 v1.3.5+19 (optional): privacy mode
+f7cd58f Privacy mode («وضع الخصوصية»): owner decides if tech support sees the numbers
+9c33cae chore(release): dar_dahab v1.3.4 manifests [skip ci]
+aca049f manifests: no-downgrade guard per platform; top level keeps the newest build
+2f2a5ff chore(release): dar_dahab v1.3.4 iOS manifests [skip ci]
+8f02466 v1.3.4+18 (optional): first Android build with the permanent signature
+63d4d7a Android: stable release signature derived from ANDROID_KEY_SEED (updates install over the app)
+a705615 chore(release): dar_dahab v1.3.3 iOS manifests [skip ci]
+2c8cf41 v1.3.3+17 (optional): developer sets passwords
+01f7152 feat(admin): developer sets a new password for any account
+5349303 chore(release): dar_dahab v1.3.2 manifests [skip ci]
+9342747 chore(release): dar_dahab v1.3.2 iOS manifests [skip ci]
+be48205 v1.3.2+16 (optional): owner sees sign-ups, password eye; iOS in its own workflow; manifests never go backwards
+cba791c feat(staff): owner sees app sign-ups in «طلبات الانضمام»; eye button on password fields
+522b572 v1.3.1+15: add customer from the picker, developer «المتصلين» (optional update)
+00b45b0 feat(customers): add a new customer right from the «الزبون (اختياري)» picker
+ce3f113 feat(admin): developer-only «المتصلين» presence card
+ad69cda chore(release): dar_dahab v1.3.0 manifests [skip ci]
+e86a489 release: publish Android/Windows without waiting for iOS (publish_ios job)
+b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Windows icon (required)
+3494c81 Required vs optional releases (min_build in latest.json)
+0a6c3e7 One-tap in-app updater, multi-size Windows icon, robust release tests
+619f825 Seasonal themes: developer-controlled «ثيم الكريسماس ❄» (winter snow)
+7166eb6 chore(release): dar_dahab v1.2.9 manifests [skip ci]
+34b0507 Release automatically when a version bump is pushed
+3e52e53 v1.2.9: «مهلة» also lifts the license offline lock and the update gate
+46988e0 v1.2.9+13: local write lock + developer «مهلة»
+```
+
+---
+
+## ١١. سجل القرارات الكامل بالترتيب الزمني (كل شي قلته أنا من أول المشروع)
+
+هاد السجل منسوخ حرفياً من ذاكرة كريستين عن دار ذهب، بالإنجليزي متل ما انحفظ. بيبيّن كيف تطورت القرارات، وإذا قرار جديد ناقض قرار قديم، **الأحدث هو الصح**.
+
+- designing an accounts page (totals, results, auto-deducting cost from gross profit) for his friend who works at a gold shop
+- the friend owns the shop, named "Dar Dahab ✦ دار دهب"; page opened from the friend's phone, data saved inside the page
+- chose the ivory light style (option 2) for the page
+- keep for later: auto-fetch daily dollar/gold prices via the الليرة اليوم (sp-today.com) API
+- wants to hand the page over to the friend to run himself, outside Claude
+- friend uses an iPhone; standalone HTML via WhatsApp didn't work there
+- (Nov 2026) turn the Dar Dahab page into an app, mainly iOS (iPhone, maybe iPad), possibly Android too
+- (Nov 28) friend has no GitHub account, so the app is built on his own GitHub
+- the app must be fully independent of Claude; no App Store / Apple Developer account unless forced
+- prefers a real app over a PWA; wants data backed up online
+- (Nov 28) no subscriptions; free sideloaded iOS app via SideStore, in-app refresh + countdown of days left on 7-day signing, per-user login
+- rejected LiveContainer: must be a normal native iOS app opening from its own icon; each customer's Supabase separate; foundation fixed from the start so nothing gets reworked
+- approved a 5-step animation guide (tap icon → app opens → tap refresh → SideStore renews → back with 7 days) behind a small button in Settings
+- one base GitHub setup reused for future gold-shop customers (same calculation), nothing left tied to him after handover
+- base repo name `gold-shop-app`; Abdulrahman is customer #1
+- (Nov 28) full professional business setup: iPhone/iPad, Android APK, computer (Windows EXE); Abdulrahman gets iPhone + iPad
+- (Nov 28) he sets everything up for each customer himself; customer does nothing
+- (Nov 29) Abdulrahman's calculation is the base calculation for all company gold-shop apps; v1 includes extras (stock/expenses/cash close in Settings menu, Face ID/fingerprint/PIN lock, employee activity log, charts); a clickable preview shown to Abdulrahman before building
+- (Nov 29) price sources: gold $ price from sp-today; SYP value = $ price × Telegram dollar rate; Telegram channel الليرة الآن (t.me/sy2naw); new lira with old shown; payment by cash / شام كاش / bank card in $ and/or ل.س; WhatsApp invoices as a designed image
+- (Nov 30) Abdulrahman approved the preview; developer control over every shop: see everyone who signs in, block anyone even if the owner added them, per-shop license (dated or permanent, revocable)
+- (Nov 30) access model: no access without license/owner approval (never an empty fresh workspace); only he grants owner role and opens shops; no cap on staff; owner can give each employee an access expiry and extend it; he can confirm a user's account himself
+- (Nov 30) later wants one developer hub app to manage all customer shops ← (هاد أصل فكرة لوحة التحكم الخارجية)
+- (Dec 1) one build for all: developer panel shows only for his email; nobody else can see or detect it
+- (Dec 1) email confirmation stays on; confirmed sign-ups without access show "waiting for access" and appear in his panel as pending
+- (Dec 1) desktop version has its own wide layout; test on his own iPad first
+- (Dec 1) exchange rate from sp-today by default, Telegram fallback; Settings toggle (one on disables the other)
+- (Dec 1) customer cloud resources must not be on his own Google account
+- (Dec 1) dropped Google sign-in; email + password only
+- (Dec 1) building the app to sell to other gold shops; Mac version too; new customers only need reskinning
+- (Dec 1) 7-day renewal: each user renews on their own device (LocalDevVPN + refresh); not needed on Windows/Android
+- (Dec 1) dedicated email + Apple ID per shop (in the shop's name) for signing iOS
+- (Dec 1) firmly rejected paid Apple Developer account for the normal app (customers would be stranded if he stops)
+- (Dec 1) no phone number of his on shop Apple accounts; rejected web/home-screen version; no public links showing his name; ask before starting any new work
+- (Dec 1) taps only (no swipe); iPad portrait = phone layout, landscape = desktop; 7-day renewal automatic in background via SideStore
+- (Dec 2) handover remote: download link + video call; emblem-only beige icon; one email per account
+- (Dec 2) version numbering continues (no reset to v1); old versions get forced-update notice and stop saving
+- (Dec 2) public links under GitHub org "Dr-ajaj" (company), each shop a path (dr-ajaj.github.io/dardahab)
+- (Dec 2) code repo private (Dr-ajaj/gold-shop-app), only download site public
+- (Dec 2) from 1.2.9 the app locks saving after 3 days without contacting the server
+- (Dec 2) per release: required (locks older) or optional (dot); developer «مهلة» grace control
+- (Dec 2) each customer app has its own developer panel; all developer features are part of the base; seasonal themes controlled by him, customer gets only on/off; updates never require reinstall
+- (Dec 2) «تحديث كبير» = forced, locks screen; «تحديث صغير» = optional dot; default always small
+- (Dec 2) future handover: code stays his; customer's email becomes Supabase owner; privacy mode for the owner
+- (Dec 2) privacy mode: generic «الدعم الفني» toggle; when off, all business numbers show as stars
+- (Dec 3) privacy mode also hides what was sold/bought and operation counts; confirmation emails via Brevo under Dar Dahab's account
+- (Dec 3) Dar Dahab's Gmail dardahab.sy@gmail.com owns Dar Dahab's services; Supabase org «Dar Dahab» created, project moved into it, dardahab.sy = Owner
+- (Dec 3) he stays as Developer in the Dar Dahab org (frees his 2 free Supabase projects for مصاريفي and his clinic app)
+- (Dec 3) rejected a GitHub-based server route for client projects (keeps client work off his accounts)
+- (Dec 3) calc rule: net profit (g) = gross profit (g) − 0.085 × weight
+- (Dec 3) Windows invoice sending: open WhatsApp chat on the customer's number directly + image on clipboard (Ctrl+V) — released in 1.3.8
+- (Dec 3) «تسجيل مبيعات فقط» showing zeros is intended (sees only own today's sales); he agreed, no change
+- (Dec 3) invoice photo-reading (camera/upload, AI) postponed
+- (Dec 4) new vision: the platform («التطبيق المطوّر») — branded merchant apps + free public app + external control hub, Saudi-first; discussion only, no building yet; work moves to this Claude Project
+
+---
+
+## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
+
+| المصطلح | المعنى |
+|---|---|
+| المحل / المتجر / shop | محل ذهب زبون عنا (مثلاً دار ذهب) |
+| التاجر / الصايغ | صاحب محل الذهب |
+| المالك (owner) | صاحب المحل جوا التطبيق، أعلى صلاحية بالمحل |
+| المطوّر (developer) | أنا، فوق الكل، مخفي |
+| لوحة المطوّر | لوحة التحكم جوا كل تطبيق، إلي بس |
+| لوحة التحكم الخارجية / الهب | تطبيق أو صفحة مستقلة إلي، بتربط كل المحلات (بالمنظومة) |
+| الترخيص (license) | إذني للمحل يشتغل، لتاريخ أو دائم |
+| المهلة (grace) | فتح مؤقت لمحل مقفول |
+| reskin | نفس التطبيق باسم وشعار وألوان محل جديد |
+| SideStore | طريقة تنزيل تطبيقات الآيفون بلا App Store (مجانية، تجديد كل 7 أيام) |
+| Supabase | السيرفر وقاعدة البيانات وتسجيل الدخول |
+| RLS | قواعد بالسيرفر بتحدد مين بيشوف شو |
+| migration | ملف تعديل على قاعدة البيانات، بينحفظ بالكود |
+| build number | الرقم بعد + بالنسخة، رفعه بيطلق إصدار |
+| الدعم الفني | مفتاح الخصوصية عند المالك: بيسمحلي شوف الأرقام أو لا |
+| غ | غرام |
