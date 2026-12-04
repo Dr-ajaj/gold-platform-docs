@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#15120F"/>
+<g transform="translate(600,250)" fill="none" stroke="#C9A44A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M-90 -55 L90 -55 L125 55 L-125 55 Z"/><path d="M-60 -55 L-80 55 M60 -55 L80 55" stroke-width="5"/><path d="M-40 0 L40 0" stroke-width="6"/></g>
+<text x="600" y="520" text-anchor="middle" font-family="Reem Kufi, Noto Kufi Arabic, sans-serif" font-size="110" font-weight="600" fill="#C9A44A">سبيكة</text>
+<text x="600" y="615" text-anchor="middle" font-family="Cinzel, serif" font-size="54" letter-spacing="14" fill="#EAE2D7">SABIKA</text>
+<text x="600" y="690" text-anchor="middle" font-family="Cinzel, serif" font-size="22" letter-spacing="8" fill="#8C7B6B">GOLD SHOP SOFTWARE</text>
+</svg>

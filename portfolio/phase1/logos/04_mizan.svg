@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#15120F"/>
+<g transform="translate(600,250)" fill="none" stroke="#C9A44A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -105 L0 95 M-60 95 L60 95 M-110 -70 L110 -70"/><path d="M-110 -70 L-145 15 L-75 15 Z M110 -70 L75 15 L145 15 Z" stroke-width="7"/><circle cx="0" cy="-105" r="10" fill="#C9A44A"/></g>
+<text x="600" y="520" text-anchor="middle" font-family="Reem Kufi, Noto Kufi Arabic, sans-serif" font-size="110" font-weight="600" fill="#C9A44A">ميزان</text>
+<text x="600" y="615" text-anchor="middle" font-family="Cinzel, serif" font-size="54" letter-spacing="14" fill="#EAE2D7">MIZAN</text>
+<text x="600" y="690" text-anchor="middle" font-family="Cinzel, serif" font-size="22" letter-spacing="8" fill="#8C7B6B">GOLD SHOP SOFTWARE</text>
+</svg>
