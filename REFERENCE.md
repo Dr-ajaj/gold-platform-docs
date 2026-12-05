@@ -631,6 +631,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 3) «تسجيل مبيعات فقط» showing zeros is intended (sees only own today's sales); he agreed, no change
 - (Dec 3) invoice photo-reading (camera/upload, AI) postponed
 - (Dec 4) new vision: the platform («التطبيق المطوّر») — branded merchant apps + free public app + external control hub, Saudi-first; discussion only, no building yet; work moves to this Claude Project
+- (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
 
 ---
 
@@ -736,3 +737,17 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **(2026-12-05 مسا) «بلّشي» لـ«قاعدة البيانات»**، وأول محل بينربط: دار دهب. موافقة على **تجربة قراءة بس** على سيرفر دار دهب (بلا أي كتابة). د. محمد طلب سيرفر اللوحة يكون على حسابه mohammed0509152608 بدل Gmail جديد للشركة (§15). كريستين نبّهت إنو هاد بيعارض §15 والقاعدة ١١، وإنو حد المشاريع المجانية (٢ لكل Owner) ممكن يكون مليان. **القرار النهائي معلّق.**
 - سيرفرات الكلاود ممنوع توصل لـ Supabase (proxy 403)، فأي تجربة على السيرفر بتنعمل من كمبيوتري (Remote Control).
 - **(2026-12-05) قرار:** سيرفر «قاعدة البيانات» على **حساب د. محمد الشخصي** بـ Supabase (منظمة جديدة إلها). هاد بيلغي بند «Gmail جديد للشركة» بـ §15 (**ملغى**). تنبيه: إذا الحساب فيه مشروعين مجانيين شغّالين، المشروع التالت ممكن ينرفض أو يحتاج خطة مدفوعة. ما تأكدت من العدد الحالي.
+
+---
+
+## ١٦. خرائط المشروع (Graphify) — قرار 2026-12-05
+
+- **الأداة:** Graphify (fork: `mohammed0509152608-dot/graphify`، الإصدار 0.9.103). بتحوّل الكود لخريطة (graph) بتنسأل بدل قراءة كل الملفات، لتوفير التوكن.
+- **المكان:** هالريبو الخاص، مجلد `maps/` (الشرح وطريقة السؤال والتجديد بـ `maps/README.md`). **ممنوع** تنحط بالموقع العام.
+- **الخرائط:**
+  1. **دار ذهب** (`maps/dar-dahab/`): جاهزة، من gold-shop-app commit `d7ff9a5` (2026-12-04، نسخة 1.3.9+23). 4916 عنصر، 7351 رابط، من 255 ملف Dart و SQL.
+  2. **قاعدة البيانات / المنظومة** (`maps/platform/`): بتتولد أول ما يبلّش البناء، وبتتحدّث مع كل مرحلة.
+  3. **الكل ككل** (`maps/all/`): دمج الخرائط بـ `graphify merge-graphs` لما يصير في أكتر من خريطة.
+- **طريقة التوليد:** كود بس (`--code-only`)، محلي، بلا ذكاء اصطناعي، فبلا توكن. من نسخة (git archive) من الكود، فما بتلمس ريبو دار ذهب أبداً.
+- **التجديد:** الخريطة ما بتتحدّث لحالها؛ بعد أي تعديل مهم بالكود لازم تتجدّد ويتحدّث سطر الحالة بـ `maps/README.md`.
+- **للجلسات:** قبل ما تقرئي ملفات كود، اقرئي `GRAPH_REPORT.md` واسألي `graph.json`.
