@@ -632,6 +632,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 3) invoice photo-reading (camera/upload, AI) postponed
 - (Dec 4) new vision: the platform («التطبيق المطوّر») — branded merchant apps + free public app + external control hub, Saudi-first; discussion only, no building yet; work moves to this Claude Project
 - (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
+- (Dec 6) Dar Dahab theme edits: separate branch `claude/project-thread-echwrh` in gold-shop-app, off main at `d7ff9a5` (1.3.9+23). Nothing merges to main or gets released without his preview and approval
 
 ---
 
