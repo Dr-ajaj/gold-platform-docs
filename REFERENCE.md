@@ -634,6 +634,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
 - (Dec 6) Dar Dahab theme edits: separate branch `claude/project-thread-echwrh` in gold-shop-app, off main at `d7ff9a5` (1.3.9+23). Nothing merges to main or gets released without his preview and approval
 - (Dec 6) Liberation day decoration: a translucent wavy Syrian revolution flag ribbon in the top-left corner of every screen, Dec 6–9 by device date only. Decoration only: no switch, no server change (file `lib/core/theme/seasonal/liberation_ribbon.dart`). Released as **1.3.10+24**, small (optional) update, after his preview and approval
+- (Dec 6) Windows auto-relaunch after 1.3.10 failed once with 0xc0000043 (sharing violation, likely antivirus scanning new files; cause not confirmed). Fix approved: installer waits 3 s before relaunch (`installer.iss` only), ships with the next update, no separate release
 
 ---
 
