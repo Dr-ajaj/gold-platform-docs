@@ -84,7 +84,7 @@
   - عندي زر «مهلة» بيفتح المحل المقفول مؤقتاً.
   - التطبيق بيوقف الحفظ إذا ضل **3 أيام** بلا اتصال بالسيرفر، حتى ما ينقدر يستعمل نسخة قديمة أو مفصولة.
 - ميزانية GitHub Actions المجانية للمنظمة **12$ بالشهر**، فلا تعملي إصدارات عالفاضي.
-- آخر نسخة منشورة: **1.3.9** (2026-12-04، تحديث صغير).
+- آخر نسخة منشورة: **1.3.10** (2026-12-06، تحديث صغير: زينة علم التحرير). القديم: 1.3.9 (2026-12-04).
 
 ### السيرفر
 - **Supabase**، مشروع `dar-dahab` (ref: `llzpjbbgmauobyykajtg`)، بمنظمة **«Dar Dahab»** (خطة Free). صاحبها **dardahab.sy@gmail.com** (Owner).
@@ -633,6 +633,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 4) new vision: the platform («التطبيق المطوّر») — branded merchant apps + free public app + external control hub, Saudi-first; discussion only, no building yet; work moves to this Claude Project
 - (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
 - (Dec 6) Dar Dahab theme edits: separate branch `claude/project-thread-echwrh` in gold-shop-app, off main at `d7ff9a5` (1.3.9+23). Nothing merges to main or gets released without his preview and approval
+- (Dec 6) Liberation day decoration: a translucent wavy Syrian revolution flag ribbon in the top-left corner of every screen, Dec 6–9 by device date only. Decoration only: no switch, no server change (file `lib/core/theme/seasonal/liberation_ribbon.dart`). Released as **1.3.10+24**, small (optional) update, after his preview and approval
 
 ---
 
