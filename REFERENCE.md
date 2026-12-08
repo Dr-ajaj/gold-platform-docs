@@ -637,6 +637,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 8) server-side price fetch test: sp-today (gold + USD) and t.me/s/sy2naw are reachable and parseable from a Supabase Edge Function (gold-hub, test only, no DB); no build until he approves (see القسم ١٩)
 - (Dec 9) server price fetch: Edge Function lives in EACH shop's own Supabase project (not central in gold-hub), to keep clients separate from his accounts; risks + mitigations agreed (see القسم ١٩); still no build until he approves the plan
 - (Dec 9) he approved step 1: fetch-prices built and tested on gold-hub only (schema price_lab), code in gold-shop-app PR 3 (new files only); all karats saved; 15-min cron; 15% jump guard with confirm-on-next-run; Dar Dahab untouched (see القسم ١٩)
+- (Dec 9) step 2 (app reads the shop server first, device fallback; no UI change; 279 tests) on gold-shop-app PR 3, draft, not released; 15-min cron is enough for him (see القسم ١٩)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -856,4 +857,12 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
   - دالة الاختبار القديمة `price-fetch-test` صارت فاضية (بترجّع 410)، لأن أداة Supabase ما فيها مسح دوال.
   - **الخطوات الجاية (كل وحدة بموافقة):** ٢) التطبيق يقرأ من السيرفر وزر «تحديث» يطلب منه، والنسخة الأصلية بترجع للجهاز إذا فشل السيرفر، والـPWA من السيرفر بس. ٣) إضافة الدالة والجدولة و`price_fetch_log` لمشروع دار ذهب، بإضافة بس.
   - **ملاحظة من الكود:** التطبيق بيسحب `price_snapshots` كل 30 ثانية، بس `LivePricesService` بياخد آخر سعر محفوظ بس إذا ما كان معه سعر. يعني لازم تعديل صغير بالخطوة ٢ لحتى يبين سعر السيرفر الجديد فوراً.
+- **الخطوة ٢ — التطبيق (2026-12-09، بموافقة د. محمد «كمّلي»، على برانش، بلا إصدار):** بـ PR 3 بـ `gold-shop-app` (مسودة).
+  - زر «تحديث» بيطلب من دالة `fetch-prices` تبع المحل أول، وبعدها بيسحب `price_snapshots`. وأي شي ما قدر عليه السيرفر (دهب أو دولار) بيجيبه الجهاز متل قبل.
+  - إذا الدالة مو موجودة (متل دار ذهب هلق)، أو ما في نت، أو المستخدم مو مسجّل دخول: الجلب من الجهاز **متل قبل بالضبط**. يعني التحديث آمن حتى قبل الخطوة ٣.
+  - أحدث سعر بيوصل بالمزامنة (جدولة السيرفر أو جهاز تاني) بيبين فوراً، والأقدم ما بيبين. والتنبيه «تعذّر … — الصرف من …» بيضل متل ما هو.
+  - بلا أي تغيير بالشكل. 6 اختبارات جديدة، والمجموع 279 ناجح، وanalyze نظيف.
+  - الـPWA على برانش `pwa`، وبدها هالتغيير ينضاف إلها بعد الدمج. وبالـPWA ما في جلب من الجهاز (CORS)، فالسيرفر هو المصدر الوحيد.
+- **اقتراحات كريستين للبعد (2026-12-09، لسا بدها قرار):** ١) تنبيه بلوحة المطوّر إذا فشل الجلب أكتر من ساعة (من `price_fetch_log`). ٢) تقرير قيمة المخزون بسعر اليوم. ٣) إشعار لصاحب المحل إذا تحرك السعر أكتر من نسبة بيختارها. ٤) رسم بياني لحركة الأسعار. ٥) تنظيف تلقائي للأسعار الأقدم من 90 يوم. ٦) شاشة بـ«قاعدة البيانات» لحالة الأسعار عند كل المحلات. رأيها: ١ و٥ أول، وبعدين ٢.
+- **ملاحظة د. محمد (2026-12-09):** جدولة كل ربع ساعة كافية، وزر «تحديث» للجلب الفوري.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
