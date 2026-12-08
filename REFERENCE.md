@@ -636,6 +636,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 8) Dar Dahab PWA (web) beside SideStore, not instead of it: online only, same Supabase/accounts/permissions, at dr-ajaj.github.io/dardahab/app/ (see القسم ١٧); he approved one guard line on main in publish_site.sh
 - (Dec 8) server-side price fetch test: sp-today (gold + USD) and t.me/s/sy2naw are reachable and parseable from a Supabase Edge Function (gold-hub, test only, no DB); no build until he approves (see القسم ١٩)
 - (Dec 9) server price fetch: Edge Function lives in EACH shop's own Supabase project (not central in gold-hub), to keep clients separate from his accounts; risks + mitigations agreed (see القسم ١٩); still no build until he approves the plan
+- (Dec 9) he approved step 1: fetch-prices built and tested on gold-hub only (schema price_lab), code in gold-shop-app PR 3 (new files only); all karats saved; 15-min cron; 15% jump guard with confirm-on-next-run; Dar Dahab untouched (see القسم ١٩)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -843,4 +844,16 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
   4. **تأخير لحد 15 دقيقة:** زر «تحديث» بيجيب فوراً، والوقت دايماً ظاهر جنب السعر.
   5. **تغيير على مشروع دار ذهب الشغّال** (pg_cron وpg_net وجدول جديد): منجرّب كله على `gold-hub` أول، وبعدين منضيفه لدار ذهب بموافقة د. محمد، وبإضافة بس بلا تغيير شي موجود.
 - **قرار مكان الدالة (د. محمد، 2026-12-09):** **بمشروع Supabase تبع كل محل لحالو**، مو دالة مركزية بـ `gold-hub`. السبب: فصل الزباين عن حسابات د. محمد (القاعدة ١١)، والطلبات قليلة (حوالي 100 باليوم لكل محل). البديل المركزي **مرفوض**.
+- **البناء — مرحلة ١ (تجربة على `gold-hub`، 2026-12-09، بموافقة د. محمد):**
+  - الكود: `supabase/functions/fetch-prices/` بـ `Dr-ajaj/gold-shop-app` (PR 3، مسودة). ملفات جديدة بس: **ما تغيّر شي بالتطبيق ولا بقاعدة بيانات دار ذهب.**
+  - القراءة منقولة من `gold_core` لـ TypeScript (`parsers.ts`)، ونفس الـ 6 اختبارات نجحت.
+  - بتحفظ **كل العيارات** (14 و18 و21 و22 و24) بجدول `price_snapshots`، بنفس شكل التطبيق بالضبط: سطر للدهب (`sp_today`)، وسطر للدولار (`sp_today` أو `telegram` حسب إعداد `price_source` للمحل، والتاني احتياط).
+  - **جدولة كل 15 دقيقة** (pg_cron وpg_net). السر تبع الجدولة بينولد جوا قاعدة البيانات (Vault)، وما بيطلع لبرا ولا بينكتب بأي مكان.
+  - **زر «تحديث»:** بس للمستخدم المسجّل دخول وعضو بالمحل، وبيعمل طلب حقيقي واحد كل 90 ثانية كحد أقصى.
+  - **فحص القفزة:** إذا السعر تغيّر أكتر من 15% عن آخر سعر، بينرفض ومنضل على القديم. **إلا إذا الجلبة يلي بعدها (بعد ربع ساعة) شافت نفس السعر**، وقتها بينقبل، لحتى ما نعلق على سعر قديم إذا صارت قفزة حقيقية.
+  - **سجل لكل جلبة:** جدول جديد `price_fetch_log` فيه الحالة (ok أو offline أو format_changed أو suspicious أو cached أو error) والأرقام يلي انشافت. منه بيطلع تنبيه «فشل الجلب» بلوحة المطوّر لاحقاً.
+  - التجربة على `gold-hub` بمخطط منفصل `price_lab` (نسخة من جداول دار ذهب يلي بتلزم، بمحل تجريبي واحد). انتحقق: الجلب والحفظ، ورفض أي حدا مو مسجّل دخول، وتفضيل تلغرام، ورفض القفزة الوهمية، وقبولها بالتأكيد التاني، والجدولة لحالها.
+  - دالة الاختبار القديمة `price-fetch-test` صارت فاضية (بترجّع 410)، لأن أداة Supabase ما فيها مسح دوال.
+  - **الخطوات الجاية (كل وحدة بموافقة):** ٢) التطبيق يقرأ من السيرفر وزر «تحديث» يطلب منه، والنسخة الأصلية بترجع للجهاز إذا فشل السيرفر، والـPWA من السيرفر بس. ٣) إضافة الدالة والجدولة و`price_fetch_log` لمشروع دار ذهب، بإضافة بس.
+  - **ملاحظة من الكود:** التطبيق بيسحب `price_snapshots` كل 30 ثانية، بس `LivePricesService` بياخد آخر سعر محفوظ بس إذا ما كان معه سعر. يعني لازم تعديل صغير بالخطوة ٢ لحتى يبين سعر السيرفر الجديد فوراً.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
