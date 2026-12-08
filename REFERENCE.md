@@ -634,6 +634,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
 
 - (Dec 8) Dar Dahab PWA (web) beside SideStore, not instead of it: online only, same Supabase/accounts/permissions, at dr-ajaj.github.io/dardahab/app/ (see القسم ١٧); he approved one guard line on main in publish_site.sh
+- (Dec 8) server-side price fetch test: sp-today (gold + USD) and t.me/s/sy2naw are reachable and parseable from a Supabase Edge Function (gold-hub, test only, no DB); no build until he approves (see القسم ١٩)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -766,7 +767,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **البناء والنشر (يدوي هلق):** `flutter build web --release --base-href /dardahab/app/ --pwa-strategy=none` من برانش `pwa`، وبعدين نسخ `build/web` لـ `dardahab/app/` بـ repo الموقع. أول نشر: 2026-12-08 (نسخة 1.3.10+24).
 - **حماية من المسح:** `distribution/scripts/publish_site.sh` (على main) صار بيحفظ `<slug>/app/` متل `dl/`، بموافقة د. محمد (2026-12-08).
 - **حدود معروفة:**
-  - تحديث الأسعار التلقائي ما بيشتغل من المتصفح: sp-today.com و t.me ما بيبعتوا هيدرات CORS (انتحقق 2026-12-08). الحل لاحقاً: جلب من السيرفر (Edge Function)، بدها قرار.
+  - تحديث الأسعار التلقائي ما بيشتغل من المتصفح: sp-today.com و t.me ما بيبعتوا هيدرات CORS (انتحقق 2026-12-08). الحل لاحقاً: جلب من السيرفر (Edge Function)، بدها قرار. (انتحقق إنه السيرفر بيقدر يجيبهم، شوف القسم ١٩.)
   - كل إصدار جديد بدو إعادة بناء ونشر للويب بإيدي، لحتى ينضاف للـ workflow (بدها قرار).
 
 ## ١٨. المنافسة: فيثاغورث + خطة التفوّق — 2026-12-09
@@ -826,5 +827,12 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **Supabase Edge Function** (مع جدولة، مثلاً كل 15 دقيقة) بتجيب سعر الدهب من sp-today، والدولار من sp-today أو قناة تلغرام حسب الإعداد، وبتحفظهم بجدول. وكل النسخ (التطبيق والـPWA) بتقرأ من الجدول. زر «تحديث» بيطلب من السيرفر يجيب الأسعار هلق.
 - بيحل مشكلة CORS بالـPWA (القسم ١٧)، وكل الأجهزة بتشوف **نفس السعر بنفس اللحظة**.
 - **إذا فشل الجلب:** بيضل آخر سعر مع وقته ظاهر، والإدخال اليدوي متاح.
-- **لازم ينتحقق قبل البناء:** إنه sp-today وt.me ما بيحظروا طلبات من سيرفرات Supabase (برا سوريا). وإذا حظروا، بنرجع للجلب من الجهاز كخطة بديلة بالتطبيق الأصلي.
+- ~~لازم ينتحقق قبل البناء~~ (انتحقق، شوف تحت): إنه sp-today وt.me ما بيحظروا طلبات من سيرفرات Supabase (برا سوريا). وإذا حظروا، بنرجع للجلب من الجهاز كخطة بديلة بالتطبيق الأصلي.
+- **نتيجة الفحص (2026-12-08، كريستين):** **ما في حظر.** دالة اختبار مؤقتة `price-fetch-test` على مشروع Supabase تبع د. محمد `gold-hub` (مو دار ذهب، وبلا أي جدول أو قاعدة بيانات)، جابت الصفحات التلاتة وطلعت الأسعار منها بنفس أنماط التحليل يلي بالتطبيق (منقولة لـ JavaScript):
+  - `sp-today.com/en/gold/21k/usd`: كود 200، وطلع العيارات 14 و18 و21 و22 و24 (مثلاً عيار 21: 106 / 108 دولار للغرام).
+  - `sp-today.com/en/currency/us-dollar`: كود 200، الدولار 154.50 شراء / 155.00 مبيع (ليرة جديدة).
+  - `t.me/s/sy2naw`: كود 200، 20 منشور، منهن 8 نشرات صرف، والدولار نفس الرقم 154.50 / 155.00.
+  - ما في صفحة تحدّي Cloudflare ولا كابتشا، لا بهوية التطبيق `Mozilla/5.0 (GoldShopApp)` ولا بهوية متصفح عادي. الوقت 0.15 لـ0.6 ثانية للطلب.
+  - **حدود الفحص (بصراحة):** فحص لحظي من سيرفر بأمريكا (us-east-2، لأن الطلب طلع من هناك)، مو مراقبة طويلة. ممكن المواقع تحظر لاحقاً إذا كترت الطلبات، فالخطة البديلة (الجلب من الجهاز بالتطبيق الأصلي، وآخر سعر مع وقته، والإدخال اليدوي) بتضل لازمة. والتحليل بالسيرفر بدو يكون نسخة من محلل `gold_core` بـ TypeScript أو مشترك معه، ولازم نختبره على نفس الـ fixtures.
+  - الدالة المؤقتة لسا موجودة على `gold-hub` (بتحتاج مفتاح، وما بتكتب شي). منمسحها أو منبني عليها حسب القرار.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
