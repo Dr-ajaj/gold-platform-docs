@@ -633,6 +633,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 4) new vision: the platform («التطبيق المطوّر») — branded merchant apps + free public app + external control hub, Saudi-first; discussion only, no building yet; work moves to this Claude Project
 - (Dec 5) project maps with Graphify, kept in this private repo under `maps/` (see القسم ١٦): one map for دار ذهب (done), one for قاعدة البيانات/المنظومة (built and updated as building progresses), and one overall merged map. Sessions query the maps instead of reading every file
 
+- (Dec 8) Dar Dahab PWA (web) beside SideStore, not instead of it: online only, same Supabase/accounts/permissions, at dr-ajaj.github.io/dardahab/app/ (see القسم ١٧); he approved one guard line on main in publish_site.sh
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -751,3 +752,19 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **طريقة التوليد:** كود بس (`--code-only`)، محلي، بلا ذكاء اصطناعي، فبلا توكن. من نسخة (git archive) من الكود، فما بتلمس ريبو دار ذهب أبداً.
 - **التجديد:** الخريطة ما بتتحدّث لحالها؛ بعد أي تعديل مهم بالكود لازم تتجدّد ويتحدّث سطر الحالة بـ `maps/README.md`.
 - **للجلسات:** قبل ما تقرئي ملفات كود، اقرئي `GRAPH_REPORT.md` واسألي `graph.json`.
+
+---
+
+## ١٧. نسخة الويب (PWA) لدار ذهب — قرار 2026-12-08
+
+- **شو هي:** نسخة ويب من دار ذهب **جنب** تطبيق SideStore، مو بديل عنه. بتنثبّت عالآيفون من Safari («إضافة إلى الشاشة الرئيسية»)، وبتفتح بلا شريط Safari (standalone)، بأيقونة الشعار البيج.
+- **الرابط:** https://dr-ajaj.github.io/dardahab/app/ (مو `/dardahab/` لأنها صفحة تنزيل SideStore، وفيها confirmed/reset).
+- **أونلاين بس:** ما بينحفظ شي عالجهاز بين الزيارات (MemoryStore بدل FileStore، وقفل التطبيق بالذاكرة). نفس Supabase `dar-dahab`، ونفس الحسابات والصلاحيات ولوحة المطوّر (بس لإيميلي).
+- **الكود:** برانش `pwa` بـ `Dr-ajaj/gold-shop-app`. كل التغييرات محمية بـ `kIsWeb`، فنسخ SideStore/أندرويد/ويندوز ما تغيّر فيها شي (273 اختبار ناجحين). مجلد `web/` فيه index عربي RTL، `manifest.json`، والأيقونات من `shops/dar_dahab/app_icon.png`.
+- **التحديث:** نفس القواعد (الصغير نقطة، الكبير بيقفل عبر `min_build`). عالويب «حدّث» = إعادة تحميل الصفحة. الويب بيقرأ مفتاح `web` بـ latest.json، وإذا مو موجود بياخد الرقم العام.
+- **لوحة المطوّر:** جهاز الويب بيبين بـ «المتصلين» وسجل الدخول باسم «ويب» (`p_platform = 'web'`).
+- **البناء والنشر (يدوي هلق):** `flutter build web --release --base-href /dardahab/app/ --pwa-strategy=none` من برانش `pwa`، وبعدين نسخ `build/web` لـ `dardahab/app/` بـ repo الموقع. أول نشر: 2026-12-08 (نسخة 1.3.10+24).
+- **حماية من المسح:** `distribution/scripts/publish_site.sh` (على main) صار بيحفظ `<slug>/app/` متل `dl/`، بموافقة د. محمد (2026-12-08).
+- **حدود معروفة:**
+  - تحديث الأسعار التلقائي ما بيشتغل من المتصفح: sp-today.com و t.me ما بيبعتوا هيدرات CORS (انتحقق 2026-12-08). الحل لاحقاً: جلب من السيرفر (Edge Function)، بدها قرار.
+  - كل إصدار جديد بدو إعادة بناء ونشر للويب بإيدي، لحتى ينضاف للـ workflow (بدها قرار).
