@@ -638,6 +638,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) server price fetch: Edge Function lives in EACH shop's own Supabase project (not central in gold-hub), to keep clients separate from his accounts; risks + mitigations agreed (see القسم ١٩); still no build until he approves the plan
 - (Dec 9) he approved step 1: fetch-prices built and tested on gold-hub only (schema price_lab), code in gold-shop-app PR 3 (new files only); all karats saved; 15-min cron; 15% jump guard with confirm-on-next-run; Dar Dahab untouched (see القسم ١٩)
 - (Dec 9) step 2 (app reads the shop server first, device fallback; no UI change; 279 tests) on gold-shop-app PR 3, draft, not released; 15-min cron is enough for him (see القسم ١٩)
+- (Dec 9) price health check for the developer (admin_price_health, tested on gold-hub); old-price cleanup postponed (small data); Dar Dahab migration written, NOT applied (see القسم ١٩)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -865,4 +866,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
   - الـPWA على برانش `pwa`، وبدها هالتغيير ينضاف إلها بعد الدمج. وبالـPWA ما في جلب من الجهاز (CORS)، فالسيرفر هو المصدر الوحيد.
 - **اقتراحات كريستين للبعد (2026-12-09، لسا بدها قرار):** ١) تنبيه بلوحة المطوّر إذا فشل الجلب أكتر من ساعة (من `price_fetch_log`). ٢) تقرير قيمة المخزون بسعر اليوم. ٣) إشعار لصاحب المحل إذا تحرك السعر أكتر من نسبة بيختارها. ٤) رسم بياني لحركة الأسعار. ٥) تنظيف تلقائي للأسعار الأقدم من 90 يوم. ٦) شاشة بـ«قاعدة البيانات» لحالة الأسعار عند كل المحلات. رأيها: ١ و٥ أول، وبعدين ٢.
 - **ملاحظة د. محمد (2026-12-09):** جدولة كل ربع ساعة كافية، وزر «تحديث» للجلب الفوري.
+- **اقتراح ١، فحص الصحة (2026-12-09، د. محمد: «شوفي الأفضل وعمليه»):** دالة `admin_price_health()` (للمطوّر بس، عبر `private.require_developer()`). بترجّع لكل محل: آخر جلبة، وآخر جلبة ناجحة للدهب وللدولار، وآخر حالة، و`alert` إذا ما انجابت أسعار ناجحة من أكتر من ساعة، أو إذا الجدولة نفسها وقفت. انجرّبت على `gold-hub` (`price_lab.price_health()`) وطلعت سليمة. **شكل التنبيه بلوحة المطوّر لسا ما انعمل، وبدو معاينة وموافقة أول.**
+- **اقتراح ٥، التنظيف: مأجّل.** حجم الأسعار صغير: تقريباً 15 لـ20 ميغا بالسنة لكل محل (تقدير، ما تأكدت بالضبط)، والحد المجاني 500 ميغا. وكمان أداة Supabase بتطلب تأكيد على أي مسح، والتأكيد ما عم يوصل لد. محمد بشات المشروع. منرجعله وقت يلزم.
+- **ملف قاعدة البيانات لدار ذهب جاهز وما انطبّق:** `supabase/migrations/20261209000000_v140_server_prices.sql` بـ PR 3. فيه `price_fetch_log`، و`admin_price_health()`، والجدولة كل 15 دقيقة. إضافات بس. بينطبّق بالخطوة ٣، بعد نشر الدالة على مشروع دار ذهب، وبموافقة د. محمد.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
