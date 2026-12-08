@@ -635,6 +635,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 
 - (Dec 8) Dar Dahab PWA (web) beside SideStore, not instead of it: online only, same Supabase/accounts/permissions, at dr-ajaj.github.io/dardahab/app/ (see القسم ١٧); he approved one guard line on main in publish_site.sh
 - (Dec 8) server-side price fetch test: sp-today (gold + USD) and t.me/s/sy2naw are reachable and parseable from a Supabase Edge Function (gold-hub, test only, no DB); no build until he approves (see القسم ١٩)
+- (Dec 9) server price fetch: Edge Function lives in EACH shop's own Supabase project (not central in gold-hub), to keep clients separate from his accounts; risks + mitigations agreed (see القسم ١٩); still no build until he approves the plan
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -835,4 +836,11 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
   - ما في صفحة تحدّي Cloudflare ولا كابتشا، لا بهوية التطبيق `Mozilla/5.0 (GoldShopApp)` ولا بهوية متصفح عادي. الوقت 0.15 لـ0.6 ثانية للطلب.
   - **حدود الفحص (بصراحة):** فحص لحظي من سيرفر بأمريكا (us-east-2، لأن الطلب طلع من هناك)، مو مراقبة طويلة. ممكن المواقع تحظر لاحقاً إذا كترت الطلبات، فالخطة البديلة (الجلب من الجهاز بالتطبيق الأصلي، وآخر سعر مع وقته، والإدخال اليدوي) بتضل لازمة. والتحليل بالسيرفر بدو يكون نسخة من محلل `gold_core` بـ TypeScript أو مشترك معه، ولازم نختبره على نفس الـ fixtures.
   - الدالة المؤقتة لسا موجودة على `gold-hub` (بتحتاج مفتاح، وما بتكتب شي). منمسحها أو منبني عليها حسب القرار.
+- **الأضرار والحلول (اتفقنا عليها 2026-12-09، قبل البناء):**
+  1. **نقطة فشل وحدة** (إذا انحظر السيرفر، بتوقف الأسعار عند الكل): التطبيق الأصلي بيرجع يجيب من الجهاز متل اليوم، وبيضل آخر سعر مع وقته، والإدخال اليدوي متاح، وتنبيه «فشل الجلب» بلوحة المطوّر.
+  2. **سعر غلط بيوصل للكل سوا:** فحص قبل الحفظ (عيار 21 موجود، والرقم ضمن حدود منطقية، وما بيقفز أكتر من نسبة معيّنة عن آخر سعر). وإذا ما نجح الفحص بينرفض الرقم ومنضل على آخر سعر صحيح.
+  3. **كترة الطلبات ممكن تجيب حظر:** السيرفر بيرجّع آخر سعر إذا عمره أقل من دقيقة لدقيقتين، والتحديث بس للمستخدم المسجّل دخول.
+  4. **تأخير لحد 15 دقيقة:** زر «تحديث» بيجيب فوراً، والوقت دايماً ظاهر جنب السعر.
+  5. **تغيير على مشروع دار ذهب الشغّال** (pg_cron وpg_net وجدول جديد): منجرّب كله على `gold-hub` أول، وبعدين منضيفه لدار ذهب بموافقة د. محمد، وبإضافة بس بلا تغيير شي موجود.
+- **قرار مكان الدالة (د. محمد، 2026-12-09):** **بمشروع Supabase تبع كل محل لحالو**، مو دالة مركزية بـ `gold-hub`. السبب: فصل الزباين عن حسابات د. محمد (القاعدة ١١)، والطلبات قليلة (حوالي 100 باليوم لكل محل). البديل المركزي **مرفوض**.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
