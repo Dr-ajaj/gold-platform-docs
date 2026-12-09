@@ -84,7 +84,7 @@
   - عندي زر «مهلة» بيفتح المحل المقفول مؤقتاً.
   - التطبيق بيوقف الحفظ إذا ضل **3 أيام** بلا اتصال بالسيرفر، حتى ما ينقدر يستعمل نسخة قديمة أو مفصولة.
 - ميزانية GitHub Actions المجانية للمنظمة **12$ بالشهر**، فلا تعملي إصدارات عالفاضي.
-- آخر نسخة منشورة: **1.3.9** (2026-12-04، تحديث صغير).
+- آخر نسخة منشورة: **1.3.11** (2026-12-09، تحديث صغير: الأسعار من سيرفر المحل أول، والجهاز احتياط). (قبلها 1.3.10، و1.3.9 بـ 2026-12-04.)
 
 ### السيرفر
 - **Supabase**، مشروع `dar-dahab` (ref: `llzpjbbgmauobyykajtg`)، بمنظمة **«Dar Dahab»** (خطة Free). صاحبها **dardahab.sy@gmail.com** (Owner).
@@ -640,6 +640,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) step 2 (app reads the shop server first, device fallback; no UI change; 279 tests) on gold-shop-app PR 3, draft, not released; 15-min cron is enough for him (see القسم ١٩)
 - (Dec 9) price health check for the developer (admin_price_health, tested on gold-hub); old-price cleanup postponed (small data); Dar Dahab migration written, NOT applied (see القسم ١٩)
 - (Dec 9) step 3 LIVE on Dar Dahab (he said «بلشي اي»): fetch-prices deployed on its own Supabase, verify_jwt OFF (he toggled it; the function does its own auth), migration applied (price_fetch_log + admin_price_health + cron every 15 min), first test fetch OK; app update not released yet (see القسم ١٩)
+- (Dec 9) released 1.3.11 (small update): app reads prices from the shop server first, device fallback; PR 3 merged; Android/Windows/iOS builds OK
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -877,3 +878,4 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
   - الملف انطبّق من محرر SQL: `price_fetch_log` + `admin_price_health()` + جدولة `fetch-prices-15m` (كل 15 دقيقة، بلا ترويسة Authorization). امتداد `pg_net` انضاف. الجدولة القديمة `sync_min_build` ما انمسّت.
   - **أول تجربة (10:27 UTC):** نجحت، 200. الدهب من sp-today (14/18/21/22/24 كلهم)، و21 = 105.5 شرا / 107.5 مبيع $. الدولار من sp-today: 154.25 / 154.75. انكتب سطرين بـ `price_snapshots` وسطر بـ `price_fetch_log`.
   - **لسا:** تحديث التطبيق (الخطوة ٢، PR 3) ما انصدر، فالتطبيق لسا بيجلب من الجهاز متل قبل، وبيشوف أسعار السيرفر لأنها بتنزل عالمزامنة. الإصدار (تحديث صغير) بموافقة د. محمد.
+  - **انصدر 2026-12-09 (د. محمد: «عمليه»):** PR 3 اندمج بـ main، والنسخة **1.3.11** (تحديث صغير)، وبناء أندرويد وويندوز وآيفون نجح. نسخة الويب (`pwa`) لسا ما فيها هالتغيير.
