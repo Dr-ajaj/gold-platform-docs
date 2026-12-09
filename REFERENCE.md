@@ -639,6 +639,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) he approved step 1: fetch-prices built and tested on gold-hub only (schema price_lab), code in gold-shop-app PR 3 (new files only); all karats saved; 15-min cron; 15% jump guard with confirm-on-next-run; Dar Dahab untouched (see القسم ١٩)
 - (Dec 9) step 2 (app reads the shop server first, device fallback; no UI change; 279 tests) on gold-shop-app PR 3, draft, not released; 15-min cron is enough for him (see القسم ١٩)
 - (Dec 9) price health check for the developer (admin_price_health, tested on gold-hub); old-price cleanup postponed (small data); Dar Dahab migration written, NOT applied (see القسم ١٩)
+- (Dec 9) step 3 LIVE on Dar Dahab (he said «بلشي اي»): fetch-prices deployed on its own Supabase, verify_jwt OFF (he toggled it; the function does its own auth), migration applied (price_fetch_log + admin_price_health + cron every 15 min), first test fetch OK; app update not released yet (see القسم ١٩)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -870,3 +871,9 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **اقتراح ٥، التنظيف: مأجّل.** حجم الأسعار صغير: تقريباً 15 لـ20 ميغا بالسنة لكل محل (تقدير، ما تأكدت بالضبط)، والحد المجاني 500 ميغا. وكمان أداة Supabase بتطلب تأكيد على أي مسح، والتأكيد ما عم يوصل لد. محمد بشات المشروع. منرجعله وقت يلزم.
 - **ملف قاعدة البيانات لدار ذهب جاهز وما انطبّق:** `supabase/migrations/20261209000000_v140_server_prices.sql` بـ PR 3. فيه `price_fetch_log`، و`admin_price_health()`، والجدولة كل 15 دقيقة. إضافات بس. بينطبّق بالخطوة ٣، بعد نشر الدالة على مشروع دار ذهب، وبموافقة د. محمد.
 - الكلفة: ضمن المجاني (حوالي 3000 طلب بالشهر لكل محل، والحد المجاني 500 ألف).
+- **الخطوة ٣ — دار ذهب (2026-12-09، د. محمد: «بلشي اي»): شغّالة.** (السطر الفوق «جاهز وما انطبّق» صار: **انطبّق**.)
+  - الدالة `fetch-prices` منشورة على مشروع دار ذهب نفسه (`llzpjbbgmauobyykajtg`) من لوحة Supabase.
+  - **Verify JWT with legacy secret: مطفي** (د. محمد طفاه بإيده). السبب: التطبيق بيستخدم المفتاح الجديد (publishable)، والبوابة القديمة ممكن ترفض طلبات سليمة. الحماية جوا الدالة: طلب التطبيق لازم يكون فيه تسجيل دخول + عضوية بالمحل، وطلب الجدولة لازم يحمل السر المخبّى بـ Vault (`prices_cron_secret`)، وإلا 401. وفي حد مرة كل 90 ثانية.
+  - الملف انطبّق من محرر SQL: `price_fetch_log` + `admin_price_health()` + جدولة `fetch-prices-15m` (كل 15 دقيقة، بلا ترويسة Authorization). امتداد `pg_net` انضاف. الجدولة القديمة `sync_min_build` ما انمسّت.
+  - **أول تجربة (10:27 UTC):** نجحت، 200. الدهب من sp-today (14/18/21/22/24 كلهم)، و21 = 105.5 شرا / 107.5 مبيع $. الدولار من sp-today: 154.25 / 154.75. انكتب سطرين بـ `price_snapshots` وسطر بـ `price_fetch_log`.
+  - **لسا:** تحديث التطبيق (الخطوة ٢، PR 3) ما انصدر، فالتطبيق لسا بيجلب من الجهاز متل قبل، وبيشوف أسعار السيرفر لأنها بتنزل عالمزامنة. الإصدار (تحديث صغير) بموافقة د. محمد.
