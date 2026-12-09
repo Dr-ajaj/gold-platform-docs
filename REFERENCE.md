@@ -76,6 +76,7 @@
   - `{"required": false}` = تحديث صغير.
   - `true` = تحديث كبير (بيرفع `min_build`).
 - `update_manifests.py` بيمنع ترجيع أي منصة لنسخة أقدم.
+- **نسخة الويب (PWA) صارت تنزل مع كل إصدار (2026-12-09، د. محمد: «خليه يندمج تلقائي»):** كود الويب اندمج بـ main (ما عاد في برانش `pwa` لحاله)، و`release.yml` فيه شغلة `web` بتبني الويب وبتنشره على `<slug>/app/`. التحديث الصغير ما بيقفل شي، والقفل بس بالتحديث الكبير. يلي فاتح الويب بياخد النسخة الجديدة لما يحدّث الصفحة أو يفتحها من جديد. (PR 4)
 - مهمة pg_cron اسمها `sync_min_build` بتقرأ `min_build` من `latest.json`.
 - **توقيع الأندرويد** ثابت، مشتق من سر GitHub `ANDROID_KEY_SEED` عبر `tool/derive_android_key.py` (CN=Dr-ajaj). هيك التحديث ما بيطلب حذف التطبيق.
 - **قواعد التحديث:**
@@ -641,6 +642,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) price health check for the developer (admin_price_health, tested on gold-hub); old-price cleanup postponed (small data); Dar Dahab migration written, NOT applied (see القسم ١٩)
 - (Dec 9) step 3 LIVE on Dar Dahab (he said «بلشي اي»): fetch-prices deployed on its own Supabase, verify_jwt OFF (he toggled it; the function does its own auth), migration applied (price_fetch_log + admin_price_health + cron every 15 min), first test fetch OK; app update not released yet (see القسم ١٩)
 - (Dec 9) released 1.3.11 (small update): app reads prices from the shop server first, device fallback; PR 3 merged; Android/Windows/iOS builds OK
+- (Dec 9) PWA web build now ships automatically with every release (pwa branch merged into main, release.yml web job, PR 4); 1.3.11 web deployed
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
