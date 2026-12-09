@@ -650,6 +650,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) PWA web build now ships automatically with every release (pwa branch merged into main, release.yml web job, PR 4); 1.3.11 web deployed
 - (Dec 9) server functions deploy from GitHub (no computer): one scoped Supabase token per shop as GitHub secret, never expires; CORS fix for the web «تحديث» button deployed (PR 5, 6)
 - (Dec 9) he asked: app must lock if the shop owner removes his developer access from the shop's Supabase; agreed approach = hub checks with his own token, app asks the hub; separate thread
+- (Dec 9) storage-full plan (LATER, not now): warning when the shop DB nears full; shop picks rolling retention (drop oldest by date) or full reset; before any delete a full backup as PDF + Excel + Word from one link; in Settings; developer can also control it from قاعدة البيانات (see القسم ٢١)
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
@@ -945,3 +946,31 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - التطبيق: PR 7 بـ`gold-shop-app` (284 اختبار ناجح). **د. محمد (2026-12-09): ما ينصدر لحاله، بيطلع مع أول تحديث جاي.**
 - **أول تجربة حقيقية (2026-12-09، 17:46 UTC):** د. محمد حط المفتاح، والفحص نجح: «قاعدة البيانات» 200 ودار ذهب 200، المحل مو مقفول.
 - **طلب د. محمد (2026-12-09):** بأول إصدار جاي لدار ذهب (أي جلسة، حتى جلسة سوريا)، **لازم نخبّره صراحة إنو الإصدار فيه قفل «قراءة بس» تبع §20 وحد الأوفلاين 10 أيام.**
+
+## ٢١. امتلاء مساحة سيرفر المحل — ميزة مخططة (للبعدين، **مو هلّق**) — 2026-12-09 (قرار د. محمد)
+
+### السبب
+- د. محمد شاف بلوحة Supabase إنو دار ذهب صارف **30 من 500 ميغا** (خطة Free)، وسأل إذا السيرفر رح يكفّي.
+- الرقم 30 ميغا **لسا ما انقاس جدول جدول** (ما في طريق قراءة مباشر لسيرفر دار ذهب من جلسات المشروع: مو بمنظمة Supabase تبع الموصّل، والمتصفح ما كان موصول). التقدير القديم «~20 ميغا جداول نظام بأي مشروع فاضي» و«الأسعار ~15–20 ميغا بالسنة» **تقدير، ما تأكدنا**.
+- ملاحظة من الكود: جدولة الأسعار (`fetch-prices-15m`) بلّشت بس **2026-12-09**، يعني الـ30 ميغا الحالية **مو من الأسعار**. ومع كل تشغيل بينكتب: سطرين بـ`price_snapshots` + سطر بـ`price_fetch_log` + سطر بسجل `pg_cron` (`cron.job_run_details`، ما بينمسح لحاله) + رد بـ`pg_net` (بينمسح لحاله بعد ساعات).
+- استعلام القياس (قراءة بس، بيتشغّل من SQL Editor بلوحة Supabase) محطوط تحت.
+
+### الميزة المطلوبة (كلام د. محمد)
+1. لما تبلّش المساحة تقرب تمتلي، التطبيق بيعطي **تنبيه**.
+2. المحل بيختار واحد من خيارين:
+   - **(أ) حذف دوّار حسب التاريخ:** بينشال الأقدم وبينضاف الأجدد، مشان الحفظ يضل شغّال بلا نهاية.
+   - **(ب) تصفير كامل:** البرنامج بيرجع يصفر مرة وحدة.
+3. **قبل أي حذف (بالخيارين):** نسخة احتياطية عن **كل التفاصيل** بثلاث صيغ: **PDF + Excel + Word**، من **رابط واحد** بينزّل التلاتة مباشرة.
+4. الخيار بيكون **بالإعدادات**.
+5. **د. محمد كمان بيقدر يتحكّم فيها من عنده** (من «قاعدة البيانات»): يشوف المساحة، ويتحكّم بالخيار.
+- **الحالة:** مخطط بس، **بلا بناء** لحتى يقول د. محمد «بلّشي». (التفاصيل متل: نسبة التنبيه، شو بينحذف بالخيار أ، ومين بيوافق، لسا ما تقررت.)
+
+### استعلام القياس (قراءة بس)
+```sql
+select n.nspname as schema, c.relname as tbl,
+       pg_size_pretty(pg_total_relation_size(c.oid)) as size,
+       c.reltuples::bigint as approx_rows
+from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where c.relkind in ('r','m')
+order by pg_total_relation_size(c.oid) desc limit 15;
+```
