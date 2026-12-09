@@ -650,6 +650,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) server functions deploy from GitHub (no computer): one scoped Supabase token per shop as GitHub secret, never expires; CORS fix for the web «تحديث» button deployed (PR 5, 6)
 - (Dec 9) he asked: app must lock if the shop owner removes his developer access from the shop's Supabase; agreed approach = hub checks with his own token, app asks the hub; separate thread
 ---
+- 2026-12-09: نسخ تجربة «قاعدة البيانات» على GitHub Actions + PWA على dr-ajaj.github.io بمسار خاص (§15).
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
 
@@ -755,6 +756,14 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - **(2026-12-05) قرار:** سيرفر «قاعدة البيانات» على **حساب د. محمد الشخصي** بـ Supabase (منظمة جديدة إلها). هاد بيلغي بند «Gmail جديد للشركة» بـ §15 (**ملغى**). تنبيه: إذا الحساب فيه مشروعين مجانيين شغّالين، المشروع التالت ممكن ينرفض أو يحتاج خطة مدفوعة. ما تأكدت من العدد الحالي.
 
 ---
+
+### نسخ التجربة لـ«قاعدة البيانات» (2026-12-09، قرار د. محمد)
+- طلب نسخ تجربة: أندرويد، ويندوز، ماك، آيفون، وPWA للآيفون.
+- البناء أوتوماتيك على GitHub Actions بالـ repo الخاص `Dr-ajaj/gold-hub` (ملف `.github/workflows/test-builds.yml`)، مع كل push. النسخ بتنزل من «Artifacts» بصفحة البناء.
+- آيفون كتطبيق: بدو حساب Apple Developer (99$ بالسنة)، لسا ما انقرر. البديل الحالي: PWA.
+- PWA: منشورة على موقعنا العام (GitHub Pages) بمسار صعب ينخمّن: `https://dr-ajaj.github.io/h-7xurd54edw/`. د. محمد وافق إنو الرابط مو سري، والحماية بتسجيل الدخول + RLS. ملفات `.map` بتنشال قبل النشر.
+- النشر حالياً يدوي (من الجلسة). وسكربت نشر موقع دار ذهب (`publish_site.sh`) كان بيمسح أي مجلد مو محل، فانضاف حماية بـ PR #8 بـ `gold-shop-app` (لازم ينْدمج قبل إصدار دار ذهب الجاي، وإلا بينمسح مجلد قاعدة البيانات).
+- اسم التطبيق على الشاشة صار «قاعدة البيانات» ولون الخلفية الكريمي #F4F1DE.
 
 ## ١٦. خرائط المشروع (Graphify) — قرار 2026-12-05
 
