@@ -77,13 +77,17 @@
   - `true` = تحديث كبير (بيرفع `min_build`).
 - `update_manifests.py` بيمنع ترجيع أي منصة لنسخة أقدم.
 - **نسخة الويب (PWA) صارت تنزل مع كل إصدار (2026-12-09، د. محمد: «خليه يندمج تلقائي»):** كود الويب اندمج بـ main (ما عاد في برانش `pwa` لحاله)، و`release.yml` فيه شغلة `web` بتبني الويب وبتنشره على `<slug>/app/`. التحديث الصغير ما بيقفل شي، والقفل بس بالتحديث الكبير. يلي فاتح الويب بياخد النسخة الجديدة لما يحدّث الصفحة أو يفتحها من جديد. (PR 4)
+- **نشر دوال السيرفر من GitHub بلا كمبيوتر (2026-12-09، د. محمد: «بلشي بالكل»):** `deploy-functions.yml` بينشر `fetch-prices` على مشروع كل محل (من `shops/<shop>/shop.json`) لما تتعدّل الدالة أو الأمر نفسه، مع `--no-verify-jwt`، وبعدها بيفحص إنو المتصفح بيقبل (OPTIONS = 200).
+  - **مفتاح لكل محل لحاله (قراره):** سر GitHub باسم `SUPABASE_TOKEN_<SHOP>` (بـ `_` أو بلاها، مثلاً `SUPABASE_TOKEN_DARDAHAB`). مفتاح Supabase محدود: مشروع المحل بس، Edge Functions قراءة وكتابة، وإعدادات المشروع قراءة. Expires: **Never** (قراره). د. محمد بيعمله وبيحطه بإيده، وما بينبعت بالشات.
+  - المحل يلي ما إله مفتاح بينتطّ مع تحذير. كل محل جديد: بيعمل مفتاحه من الموبايل (دقيقة).
+  - **إصلاح الويب:** الدالة ما كانت تقبل طلبات المتصفح (CORS)، فزر «تحديث» بالويب كان يطلّع «ما في نت». انصلح وانتشر 2026-12-09 (PR 5 و6).
 - مهمة pg_cron اسمها `sync_min_build` بتقرأ `min_build` من `latest.json`.
 - **توقيع الأندرويد** ثابت، مشتق من سر GitHub `ANDROID_KEY_SEED` عبر `tool/derive_android_key.py` (CN=Dr-ajaj). هيك التحديث ما بيطلب حذف التطبيق.
 - **قواعد التحديث:**
   - ما في تحديث بيحتاج حذف وإعادة تنزيل.
   - كل تحديث كبير بيقفل النسخ الأقدم.
   - عندي زر «مهلة» بيفتح المحل المقفول مؤقتاً.
-  - التطبيق بيوقف الحفظ إذا ضل **3 أيام** بلا اتصال بالسيرفر، حتى ما ينقدر يستعمل نسخة قديمة أو مفصولة.
+  - التطبيق بيوقف الحفظ إذا ضل **3 أيام** بلا اتصال بالسيرفر، حتى ما ينقدر يستعمل نسخة قديمة أو مفصولة. **(ملغى بالقرار: صارت 10 أيام، القسم ١٩. بس الكود لسا على 3 لحد ما ينبنى الترخيص.)**
 - ميزانية GitHub Actions المجانية للمنظمة **12$ بالشهر**، فلا تعملي إصدارات عالفاضي.
 - آخر نسخة منشورة: **1.3.11** (2026-12-09، تحديث صغير: الأسعار من سيرفر المحل أول، والجهاز احتياط). (قبلها 1.3.10، و1.3.9 بـ 2026-12-04.)
 
@@ -643,6 +647,8 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) step 3 LIVE on Dar Dahab (he said «بلشي اي»): fetch-prices deployed on its own Supabase, verify_jwt OFF (he toggled it; the function does its own auth), migration applied (price_fetch_log + admin_price_health + cron every 15 min), first test fetch OK; app update not released yet (see القسم ١٩)
 - (Dec 9) released 1.3.11 (small update): app reads prices from the shop server first, device fallback; PR 3 merged; Android/Windows/iOS builds OK
 - (Dec 9) PWA web build now ships automatically with every release (pwa branch merged into main, release.yml web job, PR 4); 1.3.11 web deployed
+- (Dec 9) server functions deploy from GitHub (no computer): one scoped Supabase token per shop as GitHub secret, never expires; CORS fix for the web «تحديث» button deployed (PR 5, 6)
+- (Dec 9) he asked: app must lock if the shop owner removes his developer access from the shop's Supabase; agreed approach = hub checks with his own token, app asks the hub; separate thread
 ---
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
