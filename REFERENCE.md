@@ -653,6 +653,7 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - (Dec 9) storage-full plan (LATER, not now): warning when the shop DB nears full; shop picks rolling retention (drop oldest by date) or full reset; before any delete a full backup as PDF + Excel + Word from one link; in Settings; developer can also control it from قاعدة البيانات (see القسم ٢١)
 ---
 - 2026-12-09: نسخ تجربة «قاعدة البيانات» على GitHub Actions + PWA على dr-ajaj.github.io بمسار خاص (§15).
+- 2026-12-10: صفحة تنزيل «قاعدة البيانات» + تحديث صغير من جوّا التطبيق + أيقونة أ + إصدار 0.0.2 (§15).
 
 ## ١٢. مسرد مصطلحات (مشان ما يصير لخبطة)
 
@@ -794,6 +795,12 @@ b622212 v1.3.0+14: winter theme, one-tap updater, required/optional releases, Wi
 - PWA: منشورة على موقعنا العام (GitHub Pages) بمسار صعب ينخمّن: `https://dr-ajaj.github.io/h-7xurd54edw/`. د. محمد وافق إنو الرابط مو سري، والحماية بتسجيل الدخول + RLS. ملفات `.map` بتنشال قبل النشر.
 - النشر حالياً يدوي (من الجلسة). وسكربت نشر موقع دار ذهب (`publish_site.sh`) كان بيمسح أي مجلد مو محل، فانضاف حماية بـ PR #8 بـ `gold-shop-app` (لازم ينْدمج قبل إصدار دار ذهب الجاي، وإلا بينمسح مجلد قاعدة البيانات).
 - اسم التطبيق على الشاشة صار «قاعدة البيانات» ولون الخلفية الكريمي #F4F1DE.
+- **2026-12-10: صفحة تنزيل + تحديثات (طلب د. محمد):** صفحة بتتعرّف عالجهاز على `https://dr-ajaj.github.io/h-7xurd54edw/` (أندرويد APK، ويندوز مثبّت EXE + ZIP، ماك ZIP، آيفون = PWA على `…/app/`). الملفات بـ `…/dl/` و `latest.json`.
+- التحديث جوا التطبيق **صغير اختياري** (شريط «في تحديث جديد» + زر «حدّث» بأعلى الرئيسية): أندرويد بينزّل وبيثبّت فوق القديم، ويندوز بيثبّت بصمت وبيرجع يفتح، ماك بيفتح الصفحة، PWA بتعيد التحميل.
+- **الاستقلالية (د. محمد):** قاعدة البيانات repo وبناء وسيرفر مستقلين تماماً عن دار ذهب، الربط خارجي بس للتحكم (عبر السيرفر). المشترك الوحيد مكان الاستضافة، كل واحد بمجلد.
+- الأيقونة: خيار أ (ألماسة كريمية على كحلي #415A77).
+- الإصدار: `release.yml` بيشتغل مع كل دفعة على فرع `main` بـ gold-hub، والرقم من `pubspec.yaml`. توقيع الأندرويد من السر `ANDROID_KEY_SEED` (حطّه د. محمد). ما في `SITE_TOKEN`، فالنشر عالموقع بيصير من جلسة Claude بـ `tool/publish_site.sh`.
+- أول إصدار: **0.0.2** (2026-12-10).
 
 ## ١٦. خرائط المشروع (Graphify) — قرار 2026-12-05
 
