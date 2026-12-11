@@ -7,7 +7,7 @@
 | الخريطة | المجلد | الحالة |
 |---|---|---|
 | دار ذهب (التطبيق العادي، gold-shop-app) | `maps/dar-dahab/` | ✅ جاهزة (من commit `d7ff9a5`، 2026-12-04، نسخة 1.3.9+23) |
-| قاعدة البيانات / المنظومة | `maps/platform/` | ⏳ بتتولد أول ما يبلّش البناء، وبتتحدّث مع كل مرحلة |
+| قاعدة البيانات / المنظومة | `maps/platform/` | ✅ من gold-hub main `6865760` (2026-12-11، 0.0.6): 1106 عنصر، 1440 رابط |
 | الكل ككل | `maps/all/` | ⏳ دمج الخرائط (`graphify merge-graphs`) لما يصير في أكتر من خريطة |
 
 ## بكل مجلد
@@ -16,7 +16,7 @@
 
 ## كيف تنسأل
 ```bash
-uv tool install graphifyy
+uv tool install graphifyy   # أو: pip install <fork> + pip install tree-sitter-sql (مشان ملفات SQL)
 graphify query "كيف بينحسب سعر البيعة" --graph maps/dar-dahab/graph.json
 graphify explain "Sale" --graph maps/dar-dahab/graph.json
 graphify path "SaleForm" "supabase_backend.dart" --graph maps/dar-dahab/graph.json
