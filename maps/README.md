@@ -6,9 +6,9 @@
 ## الخرائط
 | الخريطة | المجلد | الحالة |
 |---|---|---|
-| دار ذهب (التطبيق العادي، gold-shop-app) | `maps/dar-dahab/` | ✅ جاهزة (من commit `cd00066`، 2026-12-14) |
-| قاعدة البيانات (gold-hub) | `maps/platform/` | ✅ جاهزة (من commit `28f295b`، 2026-12-14) |
-| الكل ككل، مربوطة ببعض | `maps/all/` | ✅ جاهزة (2026-12-14): الخريطتين + طبقة السيرفر |
+| دار ذهب (التطبيق العادي، gold-shop-app) | `maps/dar-dahab/` | ✅ متجدّدة 2026-12-17 (من `main` commit `2846585`، نسخة الويب 1.3.23): 5733 عنصر، 8632 رابط |
+| قاعدة البيانات (gold-hub) | `maps/platform/` | ✅ متجدّدة 2026-12-17 (من `main` commit `7934e7c`، 0.0.19): 1913 عنصر، 2535 رابط |
+| الكل ككل، مربوطة ببعض | `maps/all/` | ✅ متجدّدة 2026-12-17: الخريطتين + طبقة السيرفر (120 شي عالسيرفر)، 7780 عنصر، 11609 رابط؛ `CONNECTIONS.md` فيه 42 شي |
 
 ## بكل مجلد
 - `GRAPH_REPORT.md`: الملخص (أهم العناصر والمجموعات). اقرئيه أول شي.
@@ -30,17 +30,24 @@ graphify path "SaleForm" "supabase_backend.dart" --graph maps/dar-dahab/graph.js
 
 ## كيف تتجدّد (قراءة فقط، ما بتلمس ريبو دار ذهب)
 ```bash
-git -C gold-shop-app archive HEAD --prefix=gold-shop-app/ | tar -x -C /tmp
-cd /tmp/gold-shop-app
+# الأداة: uv tool install graphifyy==0.9.130
+# النسختين لازم يكونو بـ /tmp/gm لأن serverlayer.py بيقرا منها
+DOCS=$PWD/gold-platform-docs   # مسار نسخة هالريبو
+mkdir -p /tmp/gm
+git -C gold-shop-app archive HEAD --prefix=gold-shop-app/ | tar -x -C /tmp/gm
+git -C gold-hub archive HEAD --prefix=gold-hub/ | tar -x -C /tmp/gm
+cd /tmp/gm/gold-shop-app
 GRAPHIFY_BACKEND=none graphify extract . --code-only   # كود بس، محلي، بلا ذكاء اصطناعي ولا توكن
 GRAPHIFY_BACKEND=none graphify cluster-only .
 # انسخي graphify-out/graph.json و GRAPH_REPORT.md و graph.html لـ maps/dar-dahab/ وحدّثي سطر الحالة فوق
 # نفس الشي لـ gold-hub ← maps/platform/
 # الخريطة المجمّعة:
-graphify merge-graphs gold-shop-app/graphify-out/graph.json gold-hub/graphify-out/graph.json --out /tmp/gm/merged.json
-python3 maps/tools/serverlayer.py      # بتضيف طبقة السيرفر (المسارات جوّا السكربت على /tmp/gm)
+cd /tmp/gm && graphify merge-graphs gold-shop-app/graphify-out/graph.json gold-hub/graphify-out/graph.json --out /tmp/gm/merged.json
+python3 $DOCS/maps/tools/serverlayer.py      # بتضيف طبقة السيرفر (المسارات جوّا السكربت على /tmp/gm)
 mkdir -p /tmp/gm/all/graphify-out && cp /tmp/gm/all.json /tmp/gm/all/graphify-out/graph.json
 cd /tmp/gm/all && GRAPHIFY_BACKEND=none graphify cluster-only .
+python3 $DOCS/maps/tools/connections.py /tmp/gm/all.json $DOCS/maps/all/CONNECTIONS.md   # الجدول المقروء
+# انسخي graph.json و GRAPH_REPORT.md و graph.html من /tmp/gm/all/graphify-out/ لـ maps/all/
 ```
 
 ## ملاحظات
