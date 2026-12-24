@@ -1487,4 +1487,5 @@ v001 hub_base ← price_lab (٤: test، cron، log_values، health) ← v002 dev
   - دوال المالك: `owner_devices`، `owner_decide_device`، `owner_lock_member`. دوال المطوّر: `admin_shop_devices`، `admin_decide_device`، `admin_set_device_rules`.
   - قفل المالك بعمود `members.locked_by_owner`. حظر أندرويد بيضل بعد إعادة التنصيب بـ `client_devices.hardware_id`.
   - ملاحظة: الويب ما إلو معرّف ثابت، فالحماية فيه بالموافقة مو بالحظر.
-  - باقي: أزرار القاعدة (gold-hub)، تجربة أندرويد على جوال، تطبيق v157 على دار ذهب بموافقة د. محمد.
+  - **أزرار القاعدة (معاينة، gold-hub، فرع claude/project-thread-bvhq6g، مو مدموج):** شاشة «الأجهزة» بـ «أدوات متقدمة» (بدل «حظر الأجهزة»). لكل محل: مفتاح «الحماية»، حدود (أجهزة المحل / المالك / الموظف، رقم أو بلا حد)، موافقة / رفض / حظر / فك الحظر، وبلا شرح عالشاشة. سيرفر أقدم من v157 بيضل عنده الحظر القديم. الملف `lib/src/shop_devices.dart`، والاستدعاءات `ShopProtection` بـ `shop_link.dart`.
+  - باقي: موافقته على المعاينة، تجربة أندرويد على جوال، تطبيق v157 على دار ذهب بموافقة د. محمد.
