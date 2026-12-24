@@ -9,6 +9,8 @@
 | `shops` | جدول | الاتنين | `lib/src/home_screen.dart`<br>`lib/src/push_screen.dart`<br>`lib/src/shop/extra_tabs.dart`<br>`lib/src/shop_screen.dart`<br>`lib/src/tool_screens_3.dart` | — | القاعدة: `supabase/migrations/20261205185947_v001_hub_base.sql`<br>دار دهب: `supabase/migrations/20261130000001_schema.sql` |
 | `admin_connect_hub_push` | دالة | الاتنين | `lib/src/shop_link.dart` | — | القاعدة: `docs/shop_side_admin_connect_hub_push.sql`<br>دار دهب: `supabase/migrations/20261216000000_v147_shop_tools.sql` |
 | `admin_activity` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
+| `admin_activity_clear` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261228000000_v159_developer_log_delete.sql` |
+| `admin_activity_delete` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261228000000_v159_developer_log_delete.sql` |
 | `admin_app_config` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261202000000_v100_invites_min_build.sql` |
 | `admin_approve_user` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261201000100_v121_pending_signups.sql` |
 | `admin_confirm_email` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200100_admin_owner_confirm.sql` |
