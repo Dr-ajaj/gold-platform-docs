@@ -12,6 +12,7 @@
 | `admin_app_config` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261202000000_v100_invites_min_build.sql` |
 | `admin_approve_user` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261201000100_v121_pending_signups.sql` |
 | `admin_confirm_email` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200100_admin_owner_confirm.sql` |
+| `admin_decide_device` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261226000000_v157_device_approval.sql` |
 | `admin_devices` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261210200000_v142_support_devices.sql` |
 | `admin_features` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261214000000_v145_feature_switches.sql` |
 | `admin_members` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
@@ -25,6 +26,7 @@
 | `admin_screen_theme` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261223000000_v154_screen_theme.sql` |
 | `admin_set_block` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
 | `admin_set_device_block` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261210200000_v142_support_devices.sql` |
+| `admin_set_device_rules` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261226000000_v157_device_approval.sql` |
 | `admin_set_feature` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261214000000_v145_feature_switches.sql` |
 | `admin_set_feature_released` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261214000000_v145_feature_switches.sql` |
 | `admin_set_license` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
@@ -38,6 +40,7 @@
 | `admin_set_staff_limit` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261217000000_v148_plan_switches.sql` |
 | `admin_set_theme` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261202300000_v130_seasonal_theme.sql` |
 | `admin_set_whats_new_show` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261216000000_v147_shop_tools.sql` |
+| `admin_shop_devices` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261226000000_v157_device_approval.sql` |
 | `admin_shops` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
 | `admin_staff_limit` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261217000000_v148_plan_switches.sql` |
 | `admin_support_inbox` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261210200000_v142_support_devices.sql` |
