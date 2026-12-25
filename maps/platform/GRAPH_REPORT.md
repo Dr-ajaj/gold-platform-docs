@@ -4,7 +4,7 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 2470 nodes · 3274 edges · 139 communities (91 shown, 48 thin omitted)
+- 2472 nodes · 3274 edges · 141 communities (91 shown, 50 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
@@ -155,7 +155,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (139 total, 48 thin omitted)
+## Communities (141 total, 50 thin omitted)
 
 ### Community 0 - "shop_screen.dart"
 Cohesion: 0.02
@@ -523,14 +523,14 @@ Nodes (3): Size, height, width
 
 ## Knowledge Gaps
 - **1467 isolated node(s):** `_activity`, `_applyPackage`, `_back`, `_bill`, `_body` (+1462 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1839 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1841 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `with` to `derive_android_key.py`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **What connects `_activity`, `_applyPackage`, `_back` to the rest of the system?**
   _1467 weakly-connected nodes found - possible missing edges._
 - **Should `shop_screen.dart` be split into smaller, more focused modules?**

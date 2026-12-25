@@ -4,7 +4,7 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 10194 nodes · 15806 edges · 373 communities (311 shown, 62 thin omitted)
+- 10196 nodes · 15806 edges · 375 communities (311 shown, 64 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
@@ -364,7 +364,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (373 total, 62 thin omitted)
+## Communities (375 total, 64 thin omitted)
 
 ### Community 0 - "fake_backend.dart"
 Cohesion: 0.01
@@ -1612,8 +1612,8 @@ Nodes (3): steps, displayName, pwsh
 
 ## Knowledge Gaps
 - **5919 isolated node(s):** `accounts`, `activity`, `activityT`, `add`, `addAll` (+5914 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 7185 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **62 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 7187 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
