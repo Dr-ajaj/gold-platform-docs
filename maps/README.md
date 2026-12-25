@@ -6,10 +6,10 @@
 ## الخرائط
 | الخريطة | المجلد | الحالة |
 |---|---|---|
-| دار ذهب (التطبيق العادي، gold-shop-app) | `maps/dar-dahab/` | ✅ متجدّدة 2026-12-24 (من `main` commit `9fc4fd0`): 7313 عنصر، 11544 رابط |
-| قاعدة البيانات (gold-hub) | `maps/platform/` | ✅ متجدّدة 2026-12-24 (من `main` commit `e7e5e33`): 2323 عنصر، 3076 رابط |
+| دار ذهب (التطبيق العادي، gold-shop-app) | `maps/dar-dahab/` | ✅ متجدّدة 2026-12-24 (من `main` commit `df50bea`): 7320 عنصر، 11554 رابط |
+| قاعدة البيانات (gold-hub) | `maps/platform/` | ✅ متجدّدة 2026-12-24 (من `main` commit `9f826d9`): 2323 عنصر، 3076 رابط |
 | تطبيق الناس «Aurelian» (gold-market، بلا سيرفر) | `maps/public-app/` | ✅ متجدّدة 2026-12-24 (main `3da3378` بعد PR 9، إصدار 0.0.5). لسا مو بـ `maps/all/` لأنو ما إلو سيرفر؛ بينضاف لما ينربط |
-| الكل ككل، مربوطة ببعض | `maps/all/` | ✅ متجدّدة 2026-12-24 (الخريطتين من `main` + طبقة السيرفر، و`CONNECTIONS.md`): 9742 عنصر، 15110 رابط |
+| الكل ككل، مربوطة ببعض | `maps/all/` | ✅ متجدّدة 2026-12-24 (الخريطتين من `main` + طبقة السيرفر، و`CONNECTIONS.md`): 9749 عنصر، 15120 رابط |
 
 ## بكل مجلد
 - `GRAPH_REPORT.md`: الملخص (أهم العناصر والمجموعات). اقرئيه أول شي.
@@ -31,7 +31,7 @@ graphify path "SaleForm" "supabase_backend.dart" --graph maps/dar-dahab/graph.js
 
 ## كيف تتجدّد (قراءة فقط، ما بتلمس ريبو دار ذهب)
 ```bash
-# الأداة: uv tool install graphifyy==0.9.130
+# الأداة: uv tool install "graphifyy[sql]==0.9.130"   # [sql] ضروري، وإلا بتضيع ملفات السيرفر من الخريطة
 # النسختين لازم يكونو بـ /tmp/gm لأن serverlayer.py بيقرا منها
 DOCS=$PWD/gold-platform-docs   # مسار نسخة هالريبو
 mkdir -p /tmp/gm
