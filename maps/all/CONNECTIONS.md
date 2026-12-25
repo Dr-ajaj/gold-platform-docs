@@ -51,6 +51,6 @@
 | `admin_upsert_whats_new` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261216000000_v147_shop_tools.sql` |
 | `admin_whats_new` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261216000000_v147_shop_tools.sql` |
 | `screen_prices` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20261217120000_v149_screen_prices.sql`<br>دار دهب: `supabase/migrations/20261223000000_v154_screen_theme.sql` |
-| `server_version` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20270106000000_v168_server_version.sql` |
+| `server_version` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | — | دار دهب: `supabase/migrations/20270106000000_v168_server_version.sql`<br>دار دهب: `supabase/migrations/20270107000000_v169_sync_changes.sql`<br>دار دهب: `supabase/migrations/20270108000000_v170_sign_out_devices.sql` |
 | `storage_status` | دالة | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/supabase_backend.dart` | دار دهب: `supabase/migrations/20261210000000_v141_storage.sql` |
 | `auth_events` | جدول | سيرفر المحل | `lib/src/shop_link.dart` | `lib/data/supabase/admin_backend.dart` | دار دهب: `supabase/migrations/20261130200000_admin_license.sql` |
