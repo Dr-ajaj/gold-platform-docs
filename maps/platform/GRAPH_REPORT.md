@@ -4,7 +4,7 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 2582 nodes · 3432 edges · 142 communities (93 shown, 49 thin omitted)
+- 2588 nodes · 3442 edges · 143 communities (94 shown, 49 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
@@ -27,7 +27,7 @@
 - overview.dart
 - shop_tools_tab.dart
 - GeneratedPluginRegistrant.swift
-- alerts.dart
+- tool_limits.dart
 - tool_screens.dart
 - State
 - shop_devices_test.dart
@@ -35,36 +35,36 @@
 - tool_screens_4.dart
 - steps
 - with
-- handoff.dart
-- plans_test.dart
 - github_usage.dart
+- handoff.dart
 - widgets.dart
 - tool_screens_5.dart
-- mfa_screens.dart
 - handoff_screen.dart
+- mfa_screens.dart
 - insights.dart
-- theme.dart
-- handoff_checks.dart
 - login_screen.dart
+- theme.dart
+- plans_test.dart
+- handoff_checks.dart
+- alerts.dart
 - package:flutter_test/flutter_test.dart
 - shop_devices.dart
-- auto_lock.dart
 - hub_prefs.dart
-- tool_limits.dart
+- push_setup.dart
 - mfa_test.dart
+- auto_lock.dart
 - StatelessWidget
 - push_screen.dart
-- push_setup.dart
 - security.dart
 - installer_io.dart
-- shop_ui.dart
 - tools_section.dart
 - mfa.dart
+- shop_ui.dart
 - dependencies
 - theme.dart
-- activity_log_screen.dart
 - saudi_section_preview_test.dart
-- nav.dart
+- widgets.dart
+- update_check.dart
 - shop_link.dart
 - auth.users
 - web_token_web.dart
@@ -78,7 +78,7 @@
 - package:material_ui/material_ui.dart
 - manifest.json
 - FlutterWindow
-- push.dart
+- package:supabase_flutter/supabase_flutter.dart
 - web_token_io.dart
 - .MessageHandler
 - flutter_launcher_icons
@@ -89,11 +89,12 @@
 - 20261210090000_v004_hub_tools_2.sql
 - WindowClassRegistrar
 - public.t_ok
-- package:supabase_flutter/supabase_flutter.dart
 - ShopLink
+- shop_members_tab_test.dart
 - pubspec.yaml
 - flutter
 - analysis_options.yaml
+- SupabaseClient
 - config.dart
 - return
 - _SheetAction
@@ -123,7 +124,7 @@
 - ShopMembersTab
 - ShopScreen
 - screen_themes.dart
-- NewShopScreen
+- _MapState
 - ShopWhatsNewPanel
 - WhatsNewScreen
 - WnAddSheet
@@ -155,11 +156,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (142 total, 49 thin omitted)
+## Communities (143 total, 49 thin omitted)
 
 ### Community 0 - "shop_screen.dart"
 Cohesion: 0.02
-Nodes (97): _activity, _applyPackage, _back, _bill, _body, bottomPadding, build, _connect (+89 more)
+Nodes (99): _activity, _applyPackage, _back, _bill, _body, bottomPadding, build, _connect (+91 more)
 
 ### Community 1 - "plans.dart"
 Cohesion: 0.02
@@ -207,7 +208,7 @@ Nodes (46): a, ago, _ago, at, dd, demo, ev, members (+38 more)
 
 ### Community 12 - "ui.dart"
 Cohesion: 0.04
-Nodes (44): build, _cell, child, children, color, cols, createState, d (+36 more)
+Nodes (45): build, _cell, child, children, color, cols, createState, d (+37 more)
 
 ### Community 13 - "tool_screens_2.dart"
 Cohesion: 0.05
@@ -229,17 +230,17 @@ Nodes (43): build, busy, _byPlan, country, createState, current, _effective, emb
 Cohesion: 0.05
 Nodes (20): app_links, Cocoa, firebase_core, firebase_messaging, Flutter, FlutterMacOS, Foundation, AppDelegate (+12 more)
 
-### Community 18 - "alerts.dart"
+### Community 18 - "tool_limits.dart"
 Cohesion: 0.05
-Nodes (38): add, AlertLevel, alertsFor, billingAlerts, connected, _date, detail, HubAlert (+30 more)
+Nodes (37): ActivityLogScreen, _ActivityLogState, activityText, build, _busy, createState, _filter, initState (+29 more)
 
 ### Community 19 - "tool_screens.dart"
 Cohesion: 0.06
 Nodes (38): AlertsScreen, _AlertsScreenState, _all, BroadcastScreen, _BroadcastScreenState, build, _busy, children (+30 more)
 
 ### Community 20 - "State"
-Cohesion: 0.08
-Nodes (36): HubApp, _HubAppState, Fold, _FoldState, BackupScreen, _BackupState, ChangelogScreen, _ChangelogState (+28 more)
+Cohesion: 0.07
+Nodes (38): HubApp, _HubAppState, AutoLock, _AutoLockState, Fold, _FoldState, BackupScreen, _BackupState (+30 more)
 
 ### Community 21 - "shop_devices_test.dart"
 Cohesion: 0.08
@@ -261,85 +262,85 @@ Nodes (33): job, pool, steps, job, pool, steps, job, pool (+25 more)
 Cohesion: 0.08
 Nodes (32): runs-on, steps, mac, jobs, android, macos, web, windows (+24 more)
 
-### Community 26 - "handoff.dart"
-Cohesion: 0.06
-Nodes (32): arabicDigits, at, auto, complete, copyWith, d, done, doneCount (+24 more)
-
-### Community 27 - "plans_test.dart"
-Cohesion: 0.07
-Nodes (17): app, home, main, phone, shop, app, main, phone (+9 more)
-
-### Community 28 - "github_usage.dart"
+### Community 26 - "github_usage.dart"
 Cohesion: 0.06
 Nodes (29): 1, ActionsUsage, build, _busy, byOs, counted, createState, _err (+21 more)
 
-### Community 29 - "widgets.dart"
+### Community 27 - "handoff.dart"
+Cohesion: 0.06
+Nodes (31): arabicDigits, at, auto, complete, copyWith, d, done, doneCount (+23 more)
+
+### Community 28 - "widgets.dart"
 Cohesion: 0.07
 Nodes (28): blockedByReadOnly, build, child, color, _confirm, confirmDialog, d, danger (+20 more)
 
-### Community 30 - "tool_screens_5.dart"
+### Community 29 - "tool_screens_5.dart"
 Cohesion: 0.07
 Nodes (28): build, _card, count, crashIsNew, CrashReportsScreen, _CrashReportsState, CrashRow, createState (+20 more)
+
+### Community 30 - "handoff_screen.dart"
+Cohesion: 0.07
+Nodes (27): HandoffFile, build, _check, checker, _checking, _checks, createState, _demo (+19 more)
 
 ### Community 31 - "mfa_screens.dart"
 Cohesion: 0.07
 Nodes (28): _add, build, _busy, button, cancel, children, _code, CodeCard (+20 more)
 
-### Community 32 - "handoff_screen.dart"
-Cohesion: 0.07
-Nodes (26): build, _check, checker, _checking, _checks, createState, _demo, _err (+18 more)
-
-### Community 33 - "insights.dart"
+### Community 32 - "insights.dart"
 Cohesion: 0.07
 Nodes (27): activeUsers, b, clamp, contractAlerts, contractDaysLeft, _d, _day, days (+19 more)
+
+### Community 33 - "login_screen.dart"
+Cohesion: 0.07
+Nodes (24): auth, autofill, build, _cancelCode, _code, controller, createState, _email (+16 more)
 
 ### Community 34 - "theme.dart"
 Cohesion: 0.07
 Nodes (27): apply, base, bg, border, card, card2, danger, dark (+19 more)
 
-### Community 35 - "handoff_checks.dart"
+### Community 35 - "plans_test.dart"
+Cohesion: 0.09
+Nodes (15): app, home, main, phone, shop, main, open, app (+7 more)
+
+### Community 36 - "handoff_checks.dart"
 Cohesion: 0.07
 Nodes (24): _any, check, CheckResult, codes, detail, done, evaluateHandoff, handoffActions (+16 more)
 
-### Community 36 - "login_screen.dart"
+### Community 37 - "alerts.dart"
 Cohesion: 0.07
-Nodes (24): auth, autofill, build, _cancelCode, _code, controller, createState, _email (+16 more)
+Nodes (26): add, AlertLevel, alertsFor, billingAlerts, connected, _date, detail, HubAlert (+18 more)
 
-### Community 37 - "package:flutter_test/flutter_test.dart"
+### Community 38 - "package:flutter_test/flutter_test.dart"
 Cohesion: 0.08
 Nodes (12): main, now, titles, main, main, now, main, lic (+4 more)
 
-### Community 38 - "shop_devices.dart"
+### Community 39 - "shop_devices.dart"
 Cohesion: 0.08
 Nodes (23): build, busy, copyWith, deviceLabel, deviceLimitText, DeviceRules, devices, enabled (+15 more)
-
-### Community 39 - "auto_lock.dart"
-Cohesion: 0.08
-Nodes (17): auth, AutoLock, _AutoLockState, build, child, _code, createState, dispose (+9 more)
 
 ### Community 40 - "hub_prefs.dart"
 Cohesion: 0.08
 Nodes (21): admin, autoLock, c, currency, dark, hubCurrencies, hubCurrencyName, HubPrefs (+13 more)
 
-### Community 41 - "tool_limits.dart"
+### Community 41 - "push_setup.dart"
 Cohesion: 0.09
-Nodes (21): build, _c, createState, current, _custom, dispose, _edge, _fields (+13 more)
+Nodes (20): bytes, connectNewShopPush, connectShopPush, contains, encode, hubPushUrl, isMissingShopFunction, m (+12 more)
 
 ### Community 42 - "mfa_test.dart"
 Cohesion: 0.09
 Nodes (15): auth, _b64, call, _exp, _factor, factors, _fonts, load (+7 more)
 
-### Community 43 - "StatelessWidget"
+### Community 43 - "auto_lock.dart"
+Cohesion: 0.09
+Nodes (15): auth, build, child, _code, createState, dispose, _err, initState (+7 more)
+
+### Community 44 - "StatelessWidget"
 Cohesion: 0.09
 Nodes (21): ShopDataCard, ShopPlanCard, ActText, BackCircle, Dot, DRow, EndNote, HubTable (+13 more)
 
-### Community 44 - "push_screen.dart"
+### Community 45 - "push_screen.dart"
 Cohesion: 0.10
 Nodes (18): build, _busy, _connectShop, createState, _devices, _dir, _enable, hub (+10 more)
-
-### Community 45 - "push_setup.dart"
-Cohesion: 0.09
-Nodes (20): bytes, connectNewShopPush, connectShopPush, contains, encode, hubPushUrl, isMissingShopFunction, m (+12 more)
 
 ### Community 46 - "security.dart"
 Cohesion: 0.10
@@ -349,17 +350,17 @@ Nodes (17): askPin, bio, bioAvailable, c, checkPin, hashPin, hasPin, HubSecurity
 Cohesion: 0.11
 Nodes (12): dir, f, saveTextFile, writeAsString, android, client, dir, file (+4 more)
 
-### Community 48 - "shop_ui.dart"
-Cohesion: 0.11
-Nodes (16): build, cardTitle, enabled, HubSeg, keyPrefix, mutedText, onPressed, onTap (+8 more)
-
-### Community 49 - "tools_section.dart"
+### Community 48 - "tools_section.dart"
 Cohesion: 0.11
 Nodes (17): build, CategoryPill, filled, hubGroupIcons, HubTool, hubToolGroups, icon, IconCapsule (+9 more)
 
-### Community 50 - "mfa.dart"
+### Community 49 - "mfa.dart"
 Cohesion: 0.11
 Nodes (14): auth, check, confirm, errorText, Mfa, needsCode, _passed, phones (+6 more)
+
+### Community 50 - "shop_ui.dart"
+Cohesion: 0.11
+Nodes (16): build, cardTitle, enabled, HubSeg, keyPrefix, mutedText, onPressed, onTap (+8 more)
 
 ### Community 51 - "dependencies"
 Cohesion: 0.11
@@ -367,19 +368,19 @@ Nodes (18): dependencies, crypto, cupertino_icons, firebase_core, firebase_messa
 
 ### Community 52 - "theme.dart"
 Cohesion: 0.12
-Nodes (11): build, _busy, createState, _error, initState, _install, _progress, _update (+3 more)
+Nodes (11): _Badge, badges, build, fg, FloatingNav, iconSize, index, _item (+3 more)
 
-### Community 53 - "activity_log_screen.dart"
-Cohesion: 0.12
-Nodes (16): ActivityLogScreen, _ActivityLogState, activityText, build, _busy, createState, _filter, initState (+8 more)
-
-### Community 54 - "saudi_section_preview_test.dart"
+### Community 53 - "saudi_section_preview_test.dart"
 Cohesion: 0.12
 Nodes (7): main, main, main, out, root, save, _shops
 
-### Community 55 - "nav.dart"
+### Community 54 - "widgets.dart"
+Cohesion: 0.13
+Nodes (11): build, _busy, createState, _error, initState, _install, _progress, _update (+3 more)
+
+### Community 55 - "update_check.dart"
 Cohesion: 0.12
-Nodes (11): _Badge, badges, build, fg, FloatingNav, iconSize, index, _item (+3 more)
+Nodes (12): build, checkHubUpdate, hubPlatformKey, _int, j, p, parseHubUpdate, platform (+4 more)
 
 ### Community 56 - "shop_link.dart"
 Cohesion: 0.14
@@ -433,7 +434,7 @@ Nodes (10): background_color, description, display, icons, name, orientation, pr
 Cohesion: 0.20
 Nodes (5): FlutterWindow::OnDestroy(), FlutterWindow, flutter_controller_, project_, Win32Window::OnDestroy()
 
-### Community 70 - "push.dart"
+### Community 70 - "package:supabase_flutter/supabase_flutter.dart"
 Cohesion: 0.20
 Nodes (6): enable, granted, HubPush, myDevices, refresh, supported
 
@@ -461,13 +462,13 @@ Nodes (7): private.can_write(), public.changelog, public.contracts, public.fx_ra
 Cohesion: 0.22
 Nodes (3): WindowClassRegistrar, class_registered_, instance_
 
-### Community 81 - "package:supabase_flutter/supabase_flutter.dart"
-Cohesion: 0.29
-Nodes (3): hub, load, save
-
-### Community 82 - "ShopLink"
+### Community 81 - "ShopLink"
 Cohesion: 0.29
 Nodes (7): ShopLink, ShopLinkFeatures, ShopLinkHubPush, ShopLinkMembers, ShopLinkWhatsNew, ShopProtection, SupportDevices
+
+### Community 82 - "shop_members_tab_test.dart"
+Cohesion: 0.29
+Nodes (4): app, main, open, shop
 
 ### Community 83 - "pubspec.yaml"
 Cohesion: 0.29
@@ -481,57 +482,61 @@ Nodes (7): flutter, fonts, uses-material-design, asset, family, fonts, weight
 Cohesion: 0.33
 Nodes (5): analyzer, exclude, include, linter, rules
 
-### Community 86 - "config.dart"
+### Community 86 - "SupabaseClient"
+Cohesion: 0.33
+Nodes (3): hub, load, save
+
+### Community 87 - "config.dart"
 Cohesion: 0.33
 Nodes (5): hubPublishableKey, hubUrl, previewScreen, siteBase, sitePath
 
-### Community 87 - "return"
+### Community 88 - "return"
 Cohesion: 0.33
 Nodes (4): blob, name, saveTextFile, url
 
-### Community 88 - "_SheetAction"
+### Community 89 - "_SheetAction"
 Cohesion: 0.33
 Nodes (6): _Remove, _SaveRole, _SetActive, _SetBlock, _SetPassword, _SheetAction
 
-### Community 89 - "20261210055103_v003_hub_tools.sql"
+### Community 90 - "20261210055103_v003_hub_tools.sql"
 Cohesion: 0.47
 Nodes (5): payments_shop_idx, public.message_templates, public.payments, public.shop_notes, shop_notes_shop_idx
 
-### Community 91 - "dev_dependencies"
+### Community 92 - "dev_dependencies"
 Cohesion: 0.40
 Nodes (5): dev_dependencies, flutter_launcher_icons, flutter_lints, flutter_test, sdk
 
-### Community 92 - "ext_stub.sql"
+### Community 93 - "ext_stub.sql"
 Cohesion: 0.50
 Nodes (3): cron.job, cron.schedule(), vault.decrypted_secrets
 
-### Community 93 - "tags"
+### Community 94 - "tags"
 Cohesion: 0.50
 Nodes (3): skip, tags, screenshots
 
-### Community 95 - "web"
+### Community 96 - "web"
 Cohesion: 0.50
 Nodes (4): web, background_color, generate, theme_color
 
-### Community 96 - "steps"
+### Community 97 - "steps"
 Cohesion: 0.50
 Nodes (3): steps, displayName, pwsh
 
-### Community 98 - "Point"
+### Community 99 - "Point"
 Cohesion: 0.50
 Nodes (3): Point, x, y
 
-### Community 99 - "Size"
+### Community 100 - "Size"
 Cohesion: 0.50
 Nodes (3): Size, height, width
 
-### Community 104 - "HandoffStore"
+### Community 105 - "HandoffStore"
 Cohesion: 0.67
 Nodes (3): HandoffStore, MemoryHandoffStore, SupabaseHandoffStore
 
 ## Knowledge Gaps
-- **1552 isolated node(s):** `_activity`, `_applyPackage`, `_back`, `_bill`, `_body` (+1547 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1933 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1557 isolated node(s):** `_activity`, `_applyPackage`, `_back`, `_bill`, `_body` (+1552 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1938 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **49 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -540,10 +545,10 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `jobs` connect `with` to `derive_android_key.py`?**
   _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **What connects `_activity`, `_applyPackage`, `_back` to the rest of the system?**
-  _1552 weakly-connected nodes found - possible missing edges._
+  _1557 weakly-connected nodes found - possible missing edges._
 - **Should `shop_screen.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.0196078431372549 - nodes in this community are weakly interconnected._
-- **Why does `Win32Window` connect `Win32Window` to `Point`, `String?`, `Size`, `FlutterWindow`, `.MessageHandler`, `win32_window.cpp`?**
+  _Cohesion score 0.019230769230769232 - nodes in this community are weakly interconnected._
+- **Why does `Win32Window` connect `Win32Window` to `Point`, `String?`, `FlutterWindow`, `Size`, `.MessageHandler`, `win32_window.cpp`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `plans.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.022727272727272728 - nodes in this community are weakly interconnected._
