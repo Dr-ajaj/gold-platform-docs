@@ -2022,3 +2022,11 @@ v001 hub_base ← price_lab (٤: test، cron، log_values، health) ← v002 dev
 - الكود على فرع `release/dardahab-1.3.35` بـ gold-shop-app (مبني فوق 1.3.34). **`main` متأخر عن المنشور**: أي شغل جاي لدار دهب يبني فوق هالفرع.
 - النشر التلقائي للموقع فشل بهالمرة، فانرفعت النسخة من الجلسة على `dardahab/` بس.
 - خريطة `maps/dar-dahab` ما انعادت.
+
+## نشر دار دهب لما مفتاح الموقع `SITE_TOKEN` مرفوض — 2027-01-01 (د. محمد: «دبري حالك»، ما يتطلب منه يجدده)
+بتعملها الجلسة بنفسها، بعد «انشر» منه:
+1. على فرع الإصدار: commit مؤقت يخلي job `publish` بـ `release.yml` هيك `if: false`، وتشغيل الـworkflow، وبعدها إرجاع الـcommit.
+2. تنزيل ملفات المسودة `staging-<run id>` (APK، ملفات ويندوز، `web.tgz`) عبر `gh api`.
+3. بنسخة من `main`: تشغيل `distribution/scripts/update_manifests.py` بنفس خيارات الـworkflow.
+4. بنسخة من repo الموقع: تعديل `<slug>/` بس (`latest.json`، `dl/`، `app/`)، و**commit عادي بلا force push** حتى ما تنمسح تطبيقات تانية.
+5. commit ملفات `distribution/` على `main` بـ `[skip ci]`، والتأكد إنو نشر GitHub Pages نجح.
